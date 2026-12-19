@@ -2,61 +2,47 @@
 <html lang="de">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Erinnerungs-Garten</title>
-    <link rel="icon" type="image/jpeg" href="icon.jpg" />
-  <link rel="apple-touch-icon" href="icon.jpg" />
-
   <style>
     :root {
-      --bg-page: #F7F4EC;
-      --bg-surface: #FFFFFF;
-      --bg-tint: #EFEAE0;
-      --text-dark: #1E2420;
-      --text-soft: #4F5B53;
-      --green-1: #43A047;
-      --green-2: #2E7D32;
-      --green-edge: #1B5E20;
-      --green-bg: #E8F5E9;
-      --blue-1: #1E88E5;
-      --blue-2: #1565C0;
-      --blue-edge: #0D47A1;
-      --orange-1: #FB8C00;
-      --orange-2: #E65100;
-      --orange-edge: #BF360C;
-      --orange-bg: #FFF3E0;
-      --violet-1: #8E24AA;
-      --violet-2: #6A1B9A;
-      --violet-edge: #4A148C;
-      --berry-1: #D81B60;
-      --berry-2: #AD1457;
-      --berry-edge: #880E4F;
-      --red-1: #E53935;
-      --red-2: #C62828;
-      --border: #DDD4C4;
+      --bg-cream: #f6f4e9;
+      --bg-cream-inner: #fcfbf5;
+      --card-bg: #ffffff;
+      --text-dark: #1f2a22;
+      --text-muted: #526056;
+      --green: #2e7d32;
+      --green-dark: #1b5e20;
+      --blue: #1565c0;
+      --blue-dark: #0d47a1;
+      --orange: #ef6c00;
+      --orange-dark: #e65100;
+      --purple: #7b1fa2;
+      --purple-dark: #4a148c;
+      --pink: #b80d57;
+      --pink-dark: #880e4f;
       --radius-lg: 24px;
       --radius-md: 18px;
-      --shadow-card: 0 10px 28px rgba(30, 36, 32, 0.08);
+      --shadow-soft: 0 8px 24px rgba(31, 42, 34, 0.09);
+      --shadow-btn: 0 6px 0 rgba(0, 0, 0, 0.16);
     }
 
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
+      user-select: none;
     }
 
     html, body {
       margin: 0;
       padding: 0;
-      min-height: 100vh;
-      background-color: var(--bg-page);
-      background-image:
-        radial-gradient(circle at 12% 10%, rgba(67, 160, 71, 0.07), transparent 40%),
-        radial-gradient(circle at 88% 15%, rgba(30, 136, 229, 0.07), transparent 42%),
-        radial-gradient(circle at 50% 95%, rgba(251, 140, 0, 0.06), transparent 45%);
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       color: var(--text-dark);
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      font-size: 20px;
-      line-height: 1.45;
+      background: radial-gradient(circle at 50% 45%, var(--bg-cream-inner) 0%, var(--bg-cream) 65%, #ebe6d5 100%);
+      overflow: hidden;
     }
 
     body {
@@ -64,1844 +50,1346 @@
       flex-direction: column;
     }
 
-    button {
-      font-family: inherit;
-    }
-
-    button:focus-visible {
-      outline: 4px solid #FFB300;
-      outline-offset: 3px;
-    }
-
     .hidden {
       display: none !important;
     }
 
-    /* Kompakte, freundliche Kopfzeile */
-    header {
+    /* =====================================================================
+       HEADER (schlank, fest oben)
+       ===================================================================== */
+    .app-header {
+      flex-shrink: 0;
       width: 100%;
-      padding: 16px 16px 8px;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: clamp(10px, 1.8dvh, 18px) clamp(12px, 2.5vw, 24px) 6px;
     }
 
-    .header-inner {
-      max-width: 920px;
-      margin: 0 auto;
-      background: var(--bg-surface);
-      border: 2px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 12px 18px;
-      box-shadow: var(--shadow-card);
+    .header-bar {
+      background: var(--card-bg);
+      border-radius: 999px;
+      padding: clamp(8px, 1.2dvh, 12px) clamp(14px, 2.2vw, 22px);
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(31, 42, 34, 0.06);
     }
 
     .brand {
       display: flex;
       align-items: center;
       gap: 12px;
+      min-width: 0;
     }
 
-    .brand-badge {
-      width: 48px;
-      height: 48px;
-      border-radius: 16px;
-      background: linear-gradient(145deg, var(--green-1), var(--blue-2));
+    .brand-icon {
+      width: clamp(38px, 4.5dvh, 48px);
+      height: clamp(38px, 4.5dvh, 48px);
+      border-radius: 14px;
+      background: linear-gradient(135deg, #2e7d32, #1565c0);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 28px;
-      box-shadow: 0 4px 10px rgba(21, 101, 192, 0.22);
+      font-size: clamp(22px, 2.6dvh, 28px);
       flex-shrink: 0;
+      box-shadow: 0 3px 8px rgba(46, 125, 50, 0.28);
     }
 
     .brand-title {
+      font-size: clamp(20px, 2.8dvh, 30px);
+      font-weight: 800;
       margin: 0;
-      font-size: 25px;
-      font-weight: 900;
-      letter-spacing: -0.01em;
       color: var(--text-dark);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .header-actions {
       display: flex;
-      flex-wrap: wrap;
+      align-items: center;
       gap: 10px;
+      flex-shrink: 0;
     }
 
-    /* Einheitliche, gut treffbare Buttons */
-    .btn {
-      min-height: 52px;
-      padding: 11px 20px;
-      border-radius: 16px;
-      font-size: 19px;
-      font-weight: 800;
+    .pill-btn {
+      border: none;
+      border-radius: 999px;
+      padding: clamp(9px, 1.3dvh, 13px) clamp(16px, 2.4vw, 24px);
+      font-size: clamp(15px, 2dvh, 20px);
+      font-weight: 700;
       cursor: pointer;
-      border: 2.5px solid transparent;
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 8px;
-      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.16);
-      transition: transform 0.08s ease, filter 0.14s ease;
+      gap: 6px;
+      transition: transform 0.1s ease, filter 0.15s ease;
+      font-family: inherit;
     }
 
-    .btn:active {
-      transform: translateY(2px);
-      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.16);
+    .pill-btn:active {
+      transform: scale(0.96);
     }
 
-    .btn:hover {
-      filter: brightness(1.06);
-    }
-
-    .btn-green {
-      background: linear-gradient(180deg, var(--green-1), var(--green-2));
-      color: #FFFFFF;
-      border-color: var(--green-edge);
-    }
-
-    .btn-blue {
-      background: linear-gradient(180deg, var(--blue-1), var(--blue-2));
-      color: #FFFFFF;
-      border-color: var(--blue-edge);
-    }
-
-    .btn-orange {
-      background: linear-gradient(180deg, var(--orange-1), var(--orange-2));
-      color: #FFFFFF;
-      border-color: var(--orange-edge);
-    }
-
-    .btn-berry {
-      background: linear-gradient(180deg, var(--berry-1), var(--berry-2));
-      color: #FFFFFF;
-      border-color: var(--berry-edge);
-    }
-
-    .btn-soft {
-      background-color: var(--bg-tint);
+    .btn-sound {
+      background: #efeadd;
       color: var(--text-dark);
-      border-color: var(--border);
-      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.08);
+      border: 2px solid #d7cfbc;
     }
 
-    .btn-soft-off {
-      background-color: #ECEFF1;
-      color: #546E7A;
-      border-color: #B0BEC5;
-      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.08);
+    .btn-sound.off {
+      background: #ececec;
+      color: #6b7280;
     }
 
-    main {
+    .btn-menu {
+      background: var(--pink);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(184, 13, 87, 0.3);
+    }
+
+    .btn-menu:hover {
+      background: var(--pink-dark);
+    }
+
+    /* =====================================================================
+       HAUPTBEREICH (füllt die gesamte restliche Tablet-Höhe aus)
+       ===================================================================== */
+    .app-main {
       flex: 1;
       width: 100%;
-      max-width: 920px;
+      max-width: 1100px;
       margin: 0 auto;
-      padding: 18px 16px 36px;
+      padding: clamp(10px, 1.6dvh, 18px) clamp(12px, 2.5vw, 24px) clamp(12px, 2dvh, 22px);
       display: flex;
       flex-direction: column;
-      justify-content: flex-start;
+      justify-content: center;
+      align-items: center;
+      min-height: 0;
     }
 
-    /* Luftige Startansicht ohne Willkommens-Textblock */
-    .menu-stack {
+    .view-section {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 0;
+    }
+
+    /* =====================================================================
+       1. STARTMENÜ (3 große bunte Kacheln, füllen den Tablet-Screen)
+       ===================================================================== */
+    .menu-grid {
+      width: 100%;
+      flex: 1;
+      max-height: 620px;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 20px;
-      margin-top: 8px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(14px, 2.4vw, 28px);
+      align-items: stretch;
     }
 
-    .menu-btn {
-      min-height: 190px;
-      border-radius: 26px;
-      padding: 28px 22px;
-      border: 3px solid rgba(0, 0, 0, 0.16);
-      color: #FFFFFF;
+    .menu-tile {
+      border: none;
+      border-radius: var(--radius-lg);
+      padding: clamp(20px, 3dvh, 40px) clamp(14px, 2vw, 24px);
+      color: #ffffff;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 14px;
-      text-align: center;
-      box-shadow: 0 8px 0 rgba(0, 0, 0, 0.18), 0 14px 28px rgba(0, 0, 0, 0.12);
+      gap: clamp(12px, 2.2dvh, 26px);
+      min-height: clamp(200px, 34dvh, 380px);
+      font-family: inherit;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14), inset 0 -8px 0 rgba(0, 0, 0, 0.15);
       transition: transform 0.12s ease, filter 0.15s ease;
     }
 
-    .menu-btn:hover {
-      transform: translateY(-3px);
-      filter: brightness(1.06);
+    .menu-tile:hover {
+      filter: brightness(1.05);
+      transform: translateY(-2px);
     }
 
-    .menu-btn:active {
+    .menu-tile:active {
       transform: translateY(3px);
-      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.18);
     }
 
-    .menu-btn.memory {
-      background: linear-gradient(150deg, var(--green-1), var(--green-2));
-    }
+    .tile-green { background: linear-gradient(160deg, #43a047, #2e7d32); }
+    .tile-blue  { background: linear-gradient(160deg, #1e88e5, #1565c0); }
+    .tile-orange { background: linear-gradient(160deg, #fb8c00, #ef6c00); }
 
-    .menu-btn.quiz {
-      background: linear-gradient(150deg, var(--blue-1), var(--blue-2));
-    }
-
-    .menu-btn.word {
-      background: linear-gradient(150deg, var(--orange-1), var(--orange-2));
-    }
-
-    .menu-icon {
-      font-size: 62px;
+    .tile-emoji {
+      font-size: clamp(56px, 10dvh, 110px);
       line-height: 1;
-      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.18));
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.2));
     }
 
-    .menu-label {
-      font-size: 25px;
-      font-weight: 900;
-      color: #FFFFFF;
-      line-height: 1.2;
+    .tile-label {
+      font-size: clamp(24px, 3.6dvh, 38px);
+      font-weight: 800;
+      text-align: center;
+      line-height: 1.15;
     }
 
-    /* Spiel-Karten */
-    .surface-card {
-      background-color: var(--bg-surface);
-      border: 2.5px solid var(--border);
+    /* =====================================================================
+       WEIßE SPIEL-KARTE (großzügig skaliert)
+       ===================================================================== */
+    .stage-card {
+      width: 100%;
+      flex: 1;
+      background: var(--card-bg);
       border-radius: var(--radius-lg);
-      padding: 24px 20px;
-      box-shadow: var(--shadow-card);
-    }
-
-    .size-selector {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-      margin-top: 8px;
-    }
-
-    .size-btn {
-      min-height: 78px;
-      font-size: 21px;
-      padding: 14px 18px;
+      padding: clamp(16px, 2.8dvh, 36px) clamp(16px, 2.8vw, 36px);
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(31, 42, 34, 0.06);
+      display: flex;
       flex-direction: column;
-      gap: 4px;
+      justify-content: center;
+      align-items: center;
+      min-height: 0;
     }
 
-    .size-sub {
-      font-size: 16px;
-      font-weight: 700;
-      opacity: 0.92;
-    }
-
-    .select-heading {
-      margin: 0 0 18px;
-      font-size: 26px;
-      font-weight: 900;
+    .stage-title {
+      margin: 0 0 clamp(14px, 2.4dvh, 28px);
+      font-size: clamp(24px, 3.6dvh, 38px);
+      font-weight: 800;
       text-align: center;
       color: var(--text-dark);
     }
 
-    /* MEMORY (extragroße Symbole, keine Schrift, lückenlose Raster) */
-    .memory-grid {
+    /* =====================================================================
+       2. MEMORY-AUSWAHL (3x2 Raster, füllt den Platz)
+       ===================================================================== */
+    .mem-setup-grid {
+      width: 100%;
+      flex: 1;
+      max-height: 520px;
       display: grid;
-      gap: 10px;
-      margin: 0 auto;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(12px, 2vw, 22px);
     }
 
-    .memory-grid.grid-3x2 {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      max-width: 640px;
-    }
-
-    .memory-grid.grid-4x3,
-    .memory-grid.grid-4x4,
-    .memory-grid.grid-4x5,
-    .memory-grid.grid-4x6 {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      max-width: 760px;
-    }
-
-    .memory-grid.grid-5x6 {
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      max-width: 860px;
-    }
-
-    .mem-card {
-      background: linear-gradient(145deg, var(--green-1), var(--green-2));
-      border: 3px solid var(--green-edge);
-      border-radius: 18px;
-      aspect-ratio: 1 / 1;
-      min-height: 74px;
-      padding: 4px;
+    .mem-size-btn {
+      border: none;
+      border-radius: var(--radius-md);
+      color: #ffffff;
       cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: clamp(100px, 18dvh, 190px);
+      padding: 14px;
+      font-family: inherit;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12), inset 0 -6px 0 rgba(0, 0, 0, 0.16);
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+
+    .mem-size-btn:hover { filter: brightness(1.06); }
+    .mem-size-btn:active { transform: translateY(3px); }
+
+    .mem-size-btn strong {
+      font-size: clamp(22px, 3.2dvh, 34px);
+      font-weight: 800;
+    }
+
+    .mem-size-btn span {
+      font-size: clamp(15px, 2.1dvh, 22px);
+      font-weight: 600;
+      opacity: 0.94;
+    }
+
+    .bg-green { background: linear-gradient(160deg, #43a047, #2e7d32); }
+    .bg-blue  { background: linear-gradient(160deg, #1e88e5, #1565c0); }
+    .bg-orange { background: linear-gradient(160deg, #fb8c00, #ef6c00); }
+    .bg-pink  { background: linear-gradient(160deg, #d81b60, #b80d57); }
+    .bg-purple { background: linear-gradient(160deg, #8e24aa, #7b1fa2); }
+
+    /* =====================================================================
+       2b. MEMORY-SPIELFELD (passt sich exakt an Breite UND Höhe an)
+       ===================================================================== */
+    .mem-hud {
+      width: 100%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: clamp(8px, 1.4dvh, 14px);
+      background: var(--bg-cream);
+      padding: clamp(8px, 1.2dvh, 12px) clamp(14px, 2vw, 22px);
+      border-radius: 16px;
+      font-size: clamp(17px, 2.3dvh, 24px);
+      font-weight: 700;
+    }
+
+    .mem-hud .accent {
+      color: var(--green);
+      font-weight: 800;
+    }
+
+    .mem-board-wrap {
+      flex: 1;
+      width: 100%;
+      min-height: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #FFFFFF;
-      box-shadow: 0 5px 0 rgba(27, 94, 32, 0.3);
-      transition: transform 0.12s ease, background 0.18s ease, border-color 0.18s ease;
     }
 
-    .mem-back {
-      font-size: clamp(2rem, 6vw, 3.2rem);
+    .mem-grid {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      gap: clamp(6px, 1.1dvh, 14px);
+    }
+
+    .mem-card {
+      border: 3px solid #1b5e20;
+      border-radius: clamp(12px, 1.8dvh, 20px);
+      background: linear-gradient(145deg, #43a047, #2e7d32);
+      color: #ffffff;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      overflow: hidden;
+      font-family: inherit;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+      transition: transform 0.12s ease, background-color 0.2s ease, border-color 0.2s ease;
+      min-height: 0;
+      min-width: 0;
+    }
+
+    .mem-card:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+
+    .mem-card .card-back {
+      font-size: clamp(34px, 6.2dvh, 74px);
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mem-card.flipped,
+    .mem-card.matched {
+      background: #ffffff;
+      color: var(--text-dark);
+    }
+
+    .mem-card.flipped {
+      border-color: var(--orange);
+    }
+
+    .mem-card.matched {
+      border-color: var(--green);
+      background: #e8f5e9;
+      cursor: default;
+    }
+
+    .mem-card .card-emoji {
+      font-size: var(--emoji-size, clamp(58px, 11.2dvh, 140px));
+      line-height: 1;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: scale(1.06);
+    }
+
+    .mem-card:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+
+    .mem-card .card-back {
+      font-size: clamp(22px, 4dvh, 46px);
       line-height: 1;
     }
 
     .mem-card.flipped,
     .mem-card.matched {
-      background: #FFFFFF;
+      background: #ffffff;
       color: var(--text-dark);
     }
 
     .mem-card.flipped {
-      border-color: var(--orange-2);
-      box-shadow: 0 4px 0 rgba(230, 81, 0, 0.3);
-      transform: scale(1.03);
+      border-color: var(--orange);
     }
 
     .mem-card.matched {
-      border-color: var(--green-2);
-      background-color: var(--green-bg);
-      box-shadow: none;
+      border-color: var(--green);
+      background: #e8f5e9;
       cursor: default;
     }
 
-    .mem-emoji {
-      font-size: clamp(2.8rem, 11vw, 5rem);
+    .mem-card .card-emoji {
+      font-size: var(--emoji-size, clamp(34px, 7.6dvh, 92px));
       line-height: 1;
-    }
-
-    .grid-5x6 .mem-emoji {
-      font-size: clamp(2.2rem, 8.5vw, 3.9rem);
-    }
-
-    /* QUIZ (buntes Frage-Feld + deutliche Leerzeile + 2 große Antwort-Buttons) */
-    .quiz-question {
-      background: linear-gradient(145deg, var(--violet-1), var(--violet-2));
-      color: #FFFFFF;
-      border: 3px solid var(--violet-edge);
-      border-radius: 22px;
-      padding: 24px 22px;
-      font-size: 27px;
-      font-weight: 900;
-      line-height: 1.35;
-      text-align: center;
-      margin: 0 0 2.4rem;
-      box-shadow: 0 6px 0 rgba(74, 20, 140, 0.32), 0 10px 20px rgba(0, 0, 0, 0.12);
-    }
-
-    .answers-two {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 16px;
-    }
-
-    .answer-btn {
-      width: 100%;
-      min-height: 88px;
-      padding: 18px 20px;
-      border-radius: 20px;
-      color: #FFFFFF;
-      font-size: 24px;
-      font-weight: 900;
-      text-align: center;
-      cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      border: 3px solid rgba(0, 0, 0, 0.18);
-      box-shadow: 0 6px 0 rgba(0, 0, 0, 0.18);
-      transition: transform 0.08s ease, filter 0.14s ease, opacity 0.15s ease;
     }
 
-    .answer-btn.opt-a {
-      background: linear-gradient(180deg, var(--blue-1), var(--blue-2));
-    }
-
-    .answer-btn.opt-b {
-      background: linear-gradient(180deg, var(--orange-1), var(--orange-2));
-    }
-
-    .answer-btn.is-correct {
-      background: linear-gradient(180deg, var(--green-1), var(--green-2)) !important;
-      border-color: var(--green-edge) !important;
-      opacity: 1 !important;
-    }
-
-    .answer-btn.is-wrong {
-      background: linear-gradient(180deg, var(--red-1), var(--red-2)) !important;
-      border-color: #8E0000 !important;
-      opacity: 1 !important;
-    }
-
-    .answer-btn:disabled:not(.is-correct):not(.is-wrong) {
-      opacity: 0.45;
-      cursor: default;
-    }
-
-    /* Feedback & Fortschrittsbalken */
-    .feedback-box {
-      border-radius: 18px;
-      padding: 16px 20px;
-      margin-top: 20px;
-      font-size: 22px;
-      font-weight: 800;
-      border: 3px solid transparent;
+    .win-banner {
       text-align: center;
-      line-height: 1.4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      padding: 20px;
     }
 
-    .feedback-good {
-      background-color: var(--green-bg);
-      border-color: var(--green-2);
-      color: var(--green-edge);
+    .win-banner h3 {
+      margin: 0;
+      font-size: clamp(28px, 4.5dvh, 46px);
+      color: var(--green);
     }
 
-    .feedback-warn {
-      background-color: var(--orange-bg);
-      border-color: var(--orange-2);
-      color: var(--orange-edge);
+    .win-banner p {
+      margin: 0;
+      font-size: clamp(20px, 2.8dvh, 28px);
+      color: var(--text-muted);
     }
 
-    .auto-next-wrap {
-      margin-top: 16px;
+    /* =====================================================================
+       3. WISSENS-QUIZ (große lila Frage + 2 riesige Antwort-Buttons)
+       ===================================================================== */
+    .quiz-stage {
+      justify-content: space-between;
+      gap: clamp(14px, 2.6dvh, 28px);
     }
 
-    .auto-next-text {
-      font-size: 18px;
-      color: var(--text-soft);
-      font-weight: 700;
-      margin-bottom: 6px;
-      text-align: center;
-    }
-
-    .auto-next-bar {
+    .quiz-hud {
       width: 100%;
-      height: 14px;
-      background-color: var(--bg-tint);
-      border-radius: 999px;
-      overflow: hidden;
-      border: 2px solid var(--border);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: clamp(18px, 2.4dvh, 26px);
+      font-weight: 700;
+      color: var(--text-muted);
+      padding: 0 4px;
     }
 
-    .auto-next-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--green-1), var(--blue-1));
-      border-radius: 999px;
+    .quiz-hud strong {
+      color: var(--purple);
     }
 
-    /* WORT-SALAT */
-    .ws-hint-box {
-      background-color: var(--orange-bg);
-      border: 3px solid var(--orange-2);
-      border-radius: 18px;
-      padding: 18px 20px;
-      font-size: 22px;
+    .quiz-question-card {
+      width: 100%;
+      flex: 1.3;
+      min-height: clamp(140px, 28dvh, 300px);
+      background: linear-gradient(155deg, #8e24aa, #7b1fa2);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: clamp(20px, 3.5dvh, 44px) clamp(20px, 3.5vw, 44px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: clamp(26px, 4.2dvh, 46px);
       font-weight: 800;
-      color: var(--orange-edge);
-      margin-bottom: 22px;
+      line-height: 1.25;
+      box-shadow: 0 10px 24px rgba(123, 31, 162, 0.28), inset 0 -7px 0 rgba(0, 0, 0, 0.18);
+    }
+
+    .quiz-answers-row {
+      width: 100%;
+      flex: 1;
+      min-height: clamp(120px, 22dvh, 240px);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(14px, 2.4vw, 28px);
+    }
+
+    .quiz-ans-btn {
+      border: none;
+      border-radius: var(--radius-lg);
+      color: #ffffff;
+      font-size: clamp(24px, 3.8dvh, 40px);
+      font-weight: 800;
+      cursor: pointer;
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-family: inherit;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14), inset 0 -6px 0 rgba(0, 0, 0, 0.18);
+      transition: transform 0.1s ease, filter 0.15s ease, background 0.2s ease;
+    }
+
+    .quiz-ans-btn:hover:not(:disabled) { filter: brightness(1.06); }
+    .quiz-ans-btn:active:not(:disabled) { transform: translateY(3px); }
+    .quiz-ans-btn.opt-blue { background: linear-gradient(160deg, #1e88e5, #1565c0); }
+    .quiz-ans-btn.opt-orange { background: linear-gradient(160deg, #fb8c00, #ef6c00); }
+    .quiz-ans-btn.is-correct { background: linear-gradient(160deg, #43a047, #2e7d32) !important; }
+    .quiz-ans-btn.is-wrong { background: linear-gradient(160deg, #e53935, #c62828) !important; }
+    .quiz-ans-btn.dimmed { opacity: 0.55; }
+
+    .quiz-feedback-bar {
+      width: 100%;
+      flex-shrink: 0;
+      min-height: clamp(44px, 6.2dvh, 64px);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(20px, 2.8dvh, 30px);
+      font-weight: 800;
+      padding: 8px 16px;
       text-align: center;
     }
 
-    .ws-slots, .ws-pool {
+    .quiz-feedback-bar.ok { background: #e8f5e9; color: #1b5e20; border: 2px solid #2e7d32; }
+    .quiz-feedback-bar.bad { background: #ffebee; color: #b71c1c; border: 2px solid #c62828; }
+
+    /* =====================================================================
+       4. WORT-SALAT (großzügig über den Tablet-Screen verteilt)
+       ===================================================================== */
+    .ws-stage {
+      justify-content: space-evenly;
+      gap: clamp(14px, 2.8dvh, 32px);
+    }
+
+    .ws-hint-box {
+      width: 100%;
+      background: #fff4e5;
+      border: 3px solid var(--orange);
+      color: #a44900;
+      border-radius: var(--radius-md);
+      padding: clamp(16px, 2.8dvh, 30px) clamp(16px, 3vw, 32px);
+      font-size: clamp(22px, 3.4dvh, 36px);
+      font-weight: 800;
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    .ws-slots {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 10px;
-      min-height: 70px;
-      margin-bottom: 22px;
+      gap: clamp(8px, 1.4vw, 16px);
+      width: 100%;
     }
 
     .ws-slot {
-      width: 56px;
-      height: 64px;
-      border-radius: 14px;
-      border: 3px dashed #B5A996;
-      background-color: var(--bg-page);
-      color: var(--green-edge);
-      font-size: 30px;
-      font-weight: 900;
+      width: clamp(50px, 8.2dvh, 84px);
+      height: clamp(58px, 9.2dvh, 96px);
+      border: 3px dashed #b9b19f;
+      border-radius: 16px;
+      background: #faf8f2;
       display: flex;
       align-items: center;
       justify-content: center;
+      font-size: clamp(28px, 4.6dvh, 48px);
+      font-weight: 800;
+      color: var(--text-dark);
+      transition: border-color 0.15s ease, background 0.15s ease;
     }
 
     .ws-slot.filled {
       border-style: solid;
-      border-color: var(--green-2);
-      background-color: var(--green-bg);
+      border-color: var(--green);
+      background: #e8f5e9;
+      color: #1b5e20;
     }
 
-    .ws-tile {
-      width: 58px;
-      height: 64px;
-      border-radius: 14px;
-      border: 3px solid rgba(0, 0, 0, 0.2);
-      color: #FFFFFF;
-      font-size: 29px;
-      font-weight: 900;
+    .ws-slot.wrong {
+      border-style: solid;
+      border-color: #c62828;
+      background: #ffebee;
+      color: #b71c1c;
+    }
+
+    .ws-pool {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: clamp(8px, 1.4vw, 16px);
+      width: 100%;
+    }
+
+    .ws-letter {
+      width: clamp(52px, 8.6dvh, 88px);
+      height: clamp(58px, 9.4dvh, 96px);
+      border: none;
+      border-radius: 16px;
+      color: #ffffff;
+      font-size: clamp(28px, 4.6dvh, 48px);
+      font-weight: 800;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.2);
-      transition: transform 0.08s ease;
+      font-family: inherit;
+      box-shadow: 0 6px 0 rgba(0, 0, 0, 0.18), 0 8px 16px rgba(0, 0, 0, 0.12);
+      transition: transform 0.1s ease, opacity 0.15s ease;
     }
 
-    .ws-tile:active:not(:disabled) {
-      transform: translateY(2px);
+    .ws-letter:active:not(:disabled) {
+      transform: translateY(3px);
     }
 
-    .ws-tile.c0 { background: linear-gradient(180deg, var(--green-1), var(--green-2)); }
-    .ws-tile.c1 { background: linear-gradient(180deg, var(--blue-1), var(--blue-2)); }
-    .ws-tile.c2 { background: linear-gradient(180deg, var(--orange-1), var(--orange-2)); }
-    .ws-tile.c3 { background: linear-gradient(180deg, var(--violet-1), var(--violet-2)); }
-
-    .ws-tile:disabled {
-      opacity: 0.22;
+    .ws-letter:disabled {
+      opacity: 0.25;
       cursor: default;
       box-shadow: none;
     }
 
-    .game-actions {
+    .ws-actions {
+      width: 100%;
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 12px;
-      margin-top: 22px;
+      gap: clamp(10px, 2vw, 20px);
     }
 
-    .finish-box {
+    .ws-action-btn {
+      flex: 1;
+      min-width: 160px;
+      max-width: 300px;
+      border: none;
+      border-radius: 18px;
+      color: #ffffff;
+      padding: clamp(14px, 2.2dvh, 22px) 18px;
+      font-size: clamp(18px, 2.6dvh, 26px);
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      box-shadow: 0 6px 0 rgba(0, 0, 0, 0.16);
+      transition: transform 0.1s ease, filter 0.15s ease;
+    }
+
+    .ws-action-btn:hover { filter: brightness(1.06); }
+    .ws-action-btn:active { transform: translateY(3px); }
+
+    .ws-status {
+      min-height: clamp(32px, 4.4dvh, 46px);
+      font-size: clamp(20px, 3dvh, 30px);
+      font-weight: 800;
       text-align: center;
-      padding: 26px 12px;
     }
 
-    .finish-emoji {
-      font-size: 60px;
-      line-height: 1;
-      margin-bottom: 12px;
-    }
+    .ws-status.ok { color: var(--green); }
+    .ws-status.bad { color: #c62828; }
 
-    .finish-title {
-      font-size: 30px;
-      font-weight: 900;
-      color: var(--green-2);
-      margin: 0 0 18px;
-    }
-
+    /* =====================================================================
+       RESPONSIVE ANPASSUNG FÜR SEHR SCHMALE HANDYS
+       ===================================================================== */
     @media (max-width: 600px) {
-      .brand-title { font-size: 22px; }
-      .surface-card { padding: 18px 12px; }
-      .menu-btn { min-height: 145px; padding: 22px 18px; }
-      .menu-icon { font-size: 52px; }
-      .menu-label { font-size: 22px; }
-      .quiz-question { font-size: 22px; padding: 18px 16px; margin-bottom: 2.2rem; }
-      .answer-btn { font-size: 21px; min-height: 76px; }
-      .memory-grid { gap: 8px; }
-      .mem-card { min-height: 68px; border-radius: 14px; }
-      .ws-slot, .ws-tile { width: 46px; height: 52px; font-size: 24px; }
-      .size-selector { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      html, body {
+        overflow-y: auto;
+      }
+      .menu-grid {
+        grid-template-columns: 1fr;
+        max-height: none;
+      }
+      .menu-tile {
+        min-height: 140px;
+        flex-direction: row;
+        justify-content: flex-start;
+        padding: 18px 22px;
+      }
+      .tile-emoji {
+        font-size: 48px;
+      }
+      .mem-setup-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .quiz-answers-row {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
 <body>
 
-  <header>
-    <div class="header-inner">
+  <!-- Fester, schlanker Header -->
+  <header class="app-header">
+    <div class="header-bar">
       <div class="brand">
-        <div class="brand-badge" aria-hidden="true">🌿</div>
+        <div class="brand-icon" aria-hidden="true">🌱</div>
         <h1 class="brand-title">Erinnerungs-Garten</h1>
       </div>
       <div class="header-actions">
-        <button id="btnSound" class="btn btn-soft" type="button" aria-pressed="true">
+        <button id="btnSound" class="pill-btn btn-sound" type="button" aria-pressed="true">
           <span id="soundIcon" aria-hidden="true">🔊</span>
-          <span id="soundLabel">Ton: An</span>
+          <span id="soundText">Ton: An</span>
         </button>
-        <button id="btnMenu" class="btn btn-berry hidden" type="button">← Menü</button>
+        <button id="btnBackMenu" class="pill-btn btn-menu hidden" type="button">
+          ← Menü
+        </button>
       </div>
     </div>
   </header>
 
-  <main>
-    <!-- STARTSEITE: NUR DIE 3 SPIELE ZUR AUSWAHL -->
-    <section id="viewMenu" aria-label="Spielauswahl">
-      <div class="menu-stack">
-        <button id="chooseMemory" class="menu-btn memory" type="button">
-          <span class="menu-icon" aria-hidden="true">🃏</span>
-          <span class="menu-label">Bilderpaare finden</span>
+  <!-- Hauptbereich: streckt sich über die gesamte verfügbare Tablet-Höhe -->
+  <main class="app-main">
+
+    <!-- 1. STARTMENÜ -->
+    <section id="viewMenu" class="view-section">
+      <div class="menu-grid">
+        <button id="openMemory" class="menu-tile tile-green" type="button">
+          <span class="tile-emoji" aria-hidden="true">🃏</span>
+          <span class="tile-label">Bilderpaare<br>finden</span>
         </button>
-        <button id="chooseQuiz" class="menu-btn quiz" type="button">
-          <span class="menu-icon" aria-hidden="true">💡</span>
-          <span class="menu-label">Wissens-Quiz</span>
+        <button id="openQuiz" class="menu-tile tile-blue" type="button">
+          <span class="tile-emoji" aria-hidden="true">💡</span>
+          <span class="tile-label">Wissens-Quiz</span>
         </button>
-        <button id="chooseWord" class="menu-btn word" type="button">
-          <span class="menu-icon" aria-hidden="true">🔤</span>
-          <span class="menu-label">Wort-Salat</span>
+        <button id="openWord" class="menu-tile tile-orange" type="button">
+          <span class="tile-emoji" aria-hidden="true">🔤</span>
+          <span class="tile-label">Wort-Salat</span>
         </button>
       </div>
     </section>
 
-    <!-- SPIEL 1A: BILDERPAARE – AUSWAHLSEITE -->
-    <section id="viewMemorySelect" class="surface-card hidden">
-      <h2 class="select-heading">Wie viele Bildpaare möchten Sie spielen?</h2>
-      <div class="size-selector" aria-label="Anzahl der Bildpaare wählen">
-        <button class="btn btn-green size-btn" type="button" data-pairs="3">
-          <span>3 Bildpaare</span>
-          <span class="size-sub">6 Karten (3×2)</span>
-        </button>
-        <button class="btn btn-green size-btn" type="button" data-pairs="6">
-          <span>6 Bildpaare</span>
-          <span class="size-sub">12 Karten (4×3)</span>
-        </button>
-        <button class="btn btn-blue size-btn" type="button" data-pairs="8">
-          <span>8 Bildpaare</span>
-          <span class="size-sub">16 Karten (4×4)</span>
-        </button>
-        <button class="btn btn-blue size-btn" type="button" data-pairs="10">
-          <span>10 Bildpaare</span>
-          <span class="size-sub">20 Karten (4×5)</span>
-        </button>
-        <button class="btn btn-orange size-btn" type="button" data-pairs="12">
-          <span>12 Bildpaare</span>
-          <span class="size-sub">24 Karten (4×6)</span>
-        </button>
-        <button class="btn btn-berry size-btn" type="button" data-pairs="15">
-          <span>15 Bildpaare</span>
-          <span class="size-sub">30 Karten (5×6)</span>
-        </button>
-      </div>
-    </section>
-
-    <!-- SPIEL 1B: BILDERPAARE – SPIELFLÄCHE -->
-    <section id="viewMemoryGame" class="surface-card hidden">
-      <div id="memoryGrid" class="memory-grid"></div>
-      <div id="memoryFeedback" class="feedback-box feedback-good hidden" role="status"></div>
-      <div id="memoryFinish" class="finish-box hidden">
-        <div class="finish-emoji" aria-hidden="true">🎉</div>
-        <h2 class="finish-title">Alle Paare gefunden!</h2>
-        <div class="game-actions">
-          <button id="btnMemoryRestart" class="btn btn-green" type="button">Nochmal spielen</button>
-          <button id="btnMemoryFinishSize" class="btn btn-orange" type="button">Anzahl ändern</button>
-          <button id="btnMemoryFinishMenu" class="btn btn-berry" type="button">← Menü</button>
-        </div>
-      </div>
-      <div id="memoryControls" class="game-actions">
-        <button id="btnMemoryShuffle" class="btn btn-green" type="button">🔀 Neu mischen</button>
-        <button id="btnMemoryChangeSize" class="btn btn-orange" type="button">Anzahl ändern</button>
-      </div>
-    </section>
-
-    <!-- SPIEL 2: WISSENS-QUIZ (400 FRAGEN, 2 ANTWORTEN) -->
-    <section id="viewQuiz" class="surface-card hidden">
-      <div id="quizPlayArea">
-        <h2 id="quizQuestion" class="quiz-question">Frage wird geladen …</h2>
-        <div id="quizAnswers" class="answers-two"></div>
-        <div id="quizFeedback" class="feedback-box hidden" role="status"></div>
-        <div id="quizAutoNext" class="auto-next-wrap hidden" aria-live="polite">
-          <div id="quizAutoText" class="auto-next-text">Nächste Frage kommt in 2,5 Sekunden …</div>
-          <div class="auto-next-bar"><div id="quizAutoFill" class="auto-next-fill"></div></div>
-        </div>
-      </div>
-      <div id="quizFinish" class="finish-box hidden">
-        <div class="finish-emoji" aria-hidden="true">🌸</div>
-        <h2 class="finish-title">Schön, dass Sie mitgeraten haben!</h2>
-        <div class="game-actions">
-          <button id="btnQuizRestart" class="btn btn-blue" type="button">Nochmal spielen</button>
-          <button id="btnQuizFinishMenu" class="btn btn-berry" type="button">← Menü</button>
+    <!-- 2a. BILDERPAARE: AUSWAHL -->
+    <section id="viewMemSetup" class="view-section hidden">
+      <div class="stage-card">
+        <h2 class="stage-title">Wie viele Bildpaare möchten Sie spielen?</h2>
+        <div class="mem-setup-grid">
+          <button class="mem-size-btn bg-green" type="button" data-pairs="3" data-cols="3" data-rows="2">
+            <strong>3 Bildpaare</strong>
+            <span>6 Karten (3×2)</span>
+          </button>
+          <button class="mem-size-btn bg-green" type="button" data-pairs="6" data-cols="4" data-rows="3">
+            <strong>6 Bildpaare</strong>
+            <span>12 Karten (4×3)</span>
+          </button>
+          <button class="mem-size-btn bg-blue" type="button" data-pairs="8" data-cols="4" data-rows="4">
+            <strong>8 Bildpaare</strong>
+            <span>16 Karten (4×4)</span>
+          </button>
+          <button class="mem-size-btn bg-blue" type="button" data-pairs="10" data-cols="4" data-rows="5">
+            <strong>10 Bildpaare</strong>
+            <span>20 Karten (4×5)</span>
+          </button>
+          <button class="mem-size-btn bg-orange" type="button" data-pairs="12" data-cols="4" data-rows="6">
+            <strong>12 Bildpaare</strong>
+            <span>24 Karten (4×6)</span>
+          </button>
+          <button class="mem-size-btn bg-pink" type="button" data-pairs="15" data-cols="5" data-rows="6">
+            <strong>15 Bildpaare</strong>
+            <span>30 Karten (5×6)</span>
+          </button>
         </div>
       </div>
     </section>
 
-    <!-- SPIEL 3: WORT-SALAT (ÜBER 200 WÖRTER MIT HINWEIS) -->
-    <section id="viewWord" class="surface-card hidden">
-      <div id="wsPlayArea">
+    <!-- 2b. BILDERPAARE: SPIELFELD -->
+    <section id="viewMemGame" class="view-section hidden">
+      <div class="stage-card" style="padding: clamp(10px, 1.8dvh, 20px);">
+        <div class="mem-hud">
+          <div>Paare: <span id="memPairsCount" class="accent">0 / 6</span></div>
+          <div>Züge: <span id="memMovesCount" class="accent">0</span></div>
+        </div>
+        <div class="mem-board-wrap">
+          <div id="memGrid" class="mem-grid"></div>
+          <div id="memWin" class="win-banner hidden">
+            <div style="font-size: clamp(56px, 9dvh, 92px); line-height: 1;">🎉</div>
+            <h3>Wunderbar gemacht!</h3>
+            <p id="memWinText"></p>
+            <button id="btnMemReplay" class="ws-action-btn bg-green" type="button" style="flex: none; padding: 16px 34px;">
+              Nochmal spielen
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. WISSENS-QUIZ -->
+    <section id="viewQuiz" class="view-section hidden">
+      <div class="stage-card quiz-stage">
+        <div class="quiz-hud">
+          <div>Frage: <strong id="quizProgress">1 / 42</strong></div>
+          <div>Richtig: <strong id="quizScore">0</strong></div>
+        </div>
+        <div id="quizQuestion" class="quiz-question-card">Frage wird geladen …</div>
+        <div id="quizAnswers" class="quiz-answers-row">
+          <button id="quizBtn0" class="quiz-ans-btn opt-blue" type="button"></button>
+          <button id="quizBtn1" class="quiz-ans-btn opt-orange" type="button"></button>
+        </div>
+        <div id="quizFeedback" class="quiz-feedback-bar"></div>
+      </div>
+    </section>
+
+    <!-- 4. WORT-SALAT -->
+    <section id="viewWord" class="view-section hidden">
+      <div class="stage-card ws-stage">
         <div id="wsHint" class="ws-hint-box">Hinweis wird geladen …</div>
-        <div id="wsSlots" class="ws-slots" aria-label="Gesuchtes Wort"></div>
-        <div id="wsPool" class="ws-pool" aria-label="Buchstaben-Auswahl"></div>
-        <div id="wsFeedback" class="feedback-box hidden" role="status"></div>
-        <div id="wsAutoNext" class="auto-next-wrap hidden" aria-live="polite">
-          <div class="auto-next-text">Nächstes Wort kommt gleich …</div>
-          <div class="auto-next-bar"><div id="wsAutoFill" class="auto-next-fill"></div></div>
-        </div>
-        <div class="game-actions">
-          <button id="btnWsUndo" class="btn btn-berry" type="button">⌫ Buchstabe zurück</button>
-          <button id="btnWsTip" class="btn btn-blue" type="button">💡 Tipp</button>
-          <button id="btnWsSkip" class="btn btn-orange" type="button">Neues Wort →</button>
-          <button id="btnWsNextNow" class="btn btn-green hidden" type="button">Weiter →</button>
-        </div>
-      </div>
-      <div id="wsFinish" class="finish-box hidden">
-        <div class="finish-emoji" aria-hidden="true">🌼</div>
-        <h2 class="finish-title">Alle Wörter geschafft!</h2>
-        <div class="game-actions">
-          <button id="btnWsRestart" class="btn btn-orange" type="button">Nochmal spielen</button>
-          <button id="btnWsFinishMenu" class="btn btn-berry" type="button">← Menü</button>
+        <div id="wsSlots" class="ws-slots"></div>
+        <div id="wsPool" class="ws-pool"></div>
+        <div id="wsStatus" class="ws-status"></div>
+        <div class="ws-actions">
+          <button id="btnWsUndo" class="ws-action-btn bg-pink" type="button">⌫ Buchstabe zurück</button>
+          <button id="btnWsTip" class="ws-action-btn bg-blue" type="button">💡 Tipp</button>
+          <button id="btnWsNext" class="ws-action-btn bg-orange" type="button">Neues Wort →</button>
         </div>
       </div>
     </section>
+
   </main>
 
   <script>
-    document.addEventListener("DOMContentLoaded", function () {
-      "use strict";
+    document.addEventListener('DOMContentLoaded', function () {
+      // =================================================================
+      // SANFTE WEB-AUDIO-TÖNE
+      // =================================================================
+      const Sound = {
+        enabled: true,
+        ctx: null,
+        init() {
+          if (!this.ctx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) this.ctx = new Ctx();
+          }
+          if (this.ctx && this.ctx.state === 'suspended') {
+            this.ctx.resume().catch(function () {});
+          }
+        },
+        tone(freq, dur, type, vol, delay) {
+          if (!this.enabled) return;
+          try {
+            this.init();
+            if (!this.ctx) return;
+            const now = this.ctx.currentTime + (delay || 0);
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = type || 'sine';
+            osc.frequency.setValueAtTime(freq, now);
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.linearRampToValueAtTime(vol || 0.08, now + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + (dur || 0.16));
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start(now);
+            osc.stop(now + (dur || 0.16) + 0.02);
+          } catch (e) {}
+        },
+        click() { this.tone(420, 0.08, 'triangle', 0.07, 0); },
+        good() {
+          this.tone(523.25, 0.18, 'sine', 0.09, 0);
+          this.tone(659.25, 0.24, 'sine', 0.09, 0.09);
+          this.tone(783.99, 0.32, 'sine', 0.08, 0.18);
+        },
+        bad() {
+          this.tone(220, 0.2, 'sine', 0.08, 0);
+          this.tone(175, 0.25, 'sine', 0.07, 0.1);
+        }
+      };
 
-      function byId(id) {
-        return document.getElementById(id);
-      }
+      // =================================================================
+      // DATEN: MEMORY-MOTIVE (24 liebevolle Symbole)
+      // =================================================================
+      const MEM_ITEMS = [
+        { e: '🌻', w: 'Sonnenblume' }, { e: '🌹', w: 'Rose' },
+        { e: '🌷', w: 'Tulpe' },       { e: '🍀', w: 'Kleeblatt' },
+        { e: '🍎', w: 'Apfel' },       { e: '🍒', w: 'Kirschen' },
+        { e: '🍓', w: 'Erdbeere' },    { e: '🍋', w: 'Zitrone' },
+        { e: '🦋', w: 'Falter' },      { e: '🐝', w: 'Biene' },
+        { e: '🐞', w: 'Marienkäfer' }, { e: '🐦', w: 'Vogel' },
+        { e: '🐕', w: 'Hund' },        { e: '🐈', w: 'Katze' },
+        { e: '🐇', w: 'Hase' },        { e: '🦔', w: 'Igel' },
+        { e: '☕', w: 'Kaffee' },      { e: '🏡', w: 'Haus' },
+        { e: '☀️', w: 'Sonne' },       { e: '🌈', w: 'Regenbogen' },
+        { e: '🎵', w: 'Musik' },       { e: '📚', w: 'Bücher' },
+        { e: '🍰', w: 'Kuchen' },      { e: '🍄', w: 'Pilz' }
+      ];
+
+      // =================================================================
+      // DATEN: WISSENS-QUIZ (42 Fragen, 2 Antwortmöglichkeiten)
+      // =================================================================
+      const QUIZ_DATA = [
+        { q: 'Wie nennt man den Wechsel von Ebbe und Flut?', a: 'Gezeiten', b: 'Monsun', c: 0 },
+        { q: 'Welcher Baum hat Nadeln statt Blätter?', a: 'Tanne', b: 'Eiche', c: 0 },
+        { q: 'Morgenstund hat … im Mund.', a: 'Gold', b: 'Silber', c: 0 },
+        { q: 'Wie heißt die Hauptstadt von Deutschland?', a: 'Hamburg', b: 'Berlin', c: 1 },
+        { q: 'In welcher Himmelsrichtung geht die Sonne auf?', a: 'Osten', b: 'Westen', c: 0 },
+        { q: 'Welches Insekt sammelt Nektar für Honig?', a: 'Biene', b: 'Ameise', c: 0 },
+        { q: 'Stille Wasser sind …', a: 'kalt', b: 'tief', c: 1 },
+        { q: 'Wie viele Tage hat eine ganze Woche?', a: 'Sieben', b: 'Acht', c: 0 },
+        { q: 'Welcher Monat folgt auf den September?', a: 'November', b: 'Oktober', c: 1 },
+        { q: 'Welches Instrument hat schwarze und weiße Tasten?', a: 'Klavier', b: 'Gitarre', c: 0 },
+        { q: 'Welche Blume blüht oft schon im Schnee?', a: 'Schneeglöckchen', b: 'Sonnenblume', c: 0 },
+        { q: 'Wie heißt die Hauptstadt von Österreich?', a: 'Salzburg', b: 'Wien', c: 1 },
+        { q: 'Übung macht den …', a: 'Meister', b: 'Bäcker', c: 0 },
+        { q: 'Welches Tier trägt sein Haus auf dem Rücken?', a: 'Igel', b: 'Schnecke', c: 1 },
+        { q: 'Wie viele Monate hat ein Jahr?', a: 'Zwölf', b: 'Zehn', c: 0 },
+        { q: 'Welcher Fluss fließt durch Köln?', a: 'Elbe', b: 'Rhein', c: 1 },
+        { q: 'Wer rastet, der …', a: 'rostet', b: 'schläft', c: 0 },
+        { q: 'Welche Farbe ergibt Blau gemischt mit Gelb?', a: 'Lila', b: 'Grün', c: 1 },
+        { q: 'Welcher Vogel klopft mit dem Schnabel an Bäume?', a: 'Specht', b: 'Schwan', c: 0 },
+        { q: 'Wie heißt der erste Monat des Jahres?', a: 'Februar', b: 'Januar', c: 1 },
+        { q: 'Was schützt uns unterwegs vor Regen?', a: 'Regenschirm', b: 'Lupe', c: 0 },
+        { q: 'Der Apfel fällt nicht weit vom …', a: 'Zaun', b: 'Stamm', c: 1 },
+        { q: 'Welches Tier hält im Winter Winterschlaf?', a: 'Igel', b: 'Spatz', c: 0 },
+        { q: 'Wie viele Minuten hat eine Stunde?', a: '60', b: '100', c: 0 },
+        { q: 'Wie heißt das große Gebirge im Süden Deutschlands?', a: 'Harz', b: 'Alpen', c: 1 },
+        { q: 'Lügen haben kurze …', a: 'Beine', b: 'Arme', c: 0 },
+        { q: 'Welcher berühmte Komponist stammt aus Salzburg?', a: 'Goethe', b: 'Mozart', c: 1 },
+        { q: 'Woraus wird klassisches Brot gebacken?', a: 'Mehl', b: 'Sand', c: 0 },
+        { q: 'Wie heißt die Hauptstadt von Frankreich?', a: 'Rom', b: 'Paris', c: 1 },
+        { q: 'Was sammeln Eichhörnchen im Herbst?', a: 'Nüsse', b: 'Steine', c: 0 },
+        { q: 'Welches Tier gibt uns auf dem Bauernhof Milch?', a: 'Huhn', b: 'Kuh', c: 1 },
+        { q: 'Aller Anfang ist …', a: 'schwer', b: 'leicht', c: 0 },
+        { q: 'Welche Farbe hat der Stamm einer Birke?', a: 'Rot', b: 'Weiß', c: 1 },
+        { q: 'Womit misst man die Temperatur?', a: 'Thermometer', b: 'Waage', c: 0 },
+        { q: 'In welchem Monat feiern wir Weihnachten?', a: 'November', b: 'Dezember', c: 1 },
+        { q: 'Welches Kleeblatt gilt als Glücksbringer?', a: 'Vierblättriges', b: 'Zweiblättriges', c: 0 },
+        { q: 'Welcher Planet ist der Erde am nächsten?', a: 'Saturn', b: 'Mond (Trabant)', c: 1 },
+        { q: 'Reden ist Silber, Schweigen ist …', a: 'Gold', b: 'Eisen', c: 0 },
+        { q: 'Welches Meer liegt im Norden Deutschlands?', a: 'Mittelmeer', b: 'Nordsee', c: 1 },
+        { q: 'Wie heißt das berühmte Tor in Berlin?', a: 'Brandenburger Tor', b: 'Holstentor', c: 0 },
+        { q: 'Welches Tier bellt freudig, wenn Besuch kommt?', a: 'Katze', b: 'Hund', c: 1 },
+        { q: 'Geteilte Freude ist … Freude.', a: 'doppelte', b: 'halbe', c: 0 }
+      ];
+
+      // =================================================================
+      // DATEN: WORT-SALAT (26 freundliche deutsche Wörter mit Hinweis)
+      // =================================================================
+      const WORD_DATA = [
+        { word: 'FROSCH', hint: 'Grünes Tier im Teich, das quakt' },
+        { word: 'GARTEN', hint: 'Ort voller Blumen, Rasen und Bäume' },
+        { word: 'APFEL', hint: 'Beliebtes Obst, oft rot oder grün' },
+        { word: 'SONNE', hint: 'Scheint warm und hell am Himmel' },
+        { word: 'BLUME', hint: 'Duftet schön und wächst im Beet' },
+        { word: 'BIENE', hint: 'Fleißiges Insekt, das Honig macht' },
+        { word: 'WALDE', hint: 'Dichter Ort mit vielen Bäumen (im …)' },
+        { word: 'MUSIK', hint: 'Man hört und singt sie gern' },
+        { word: 'KAFFEE', hint: 'Warmes Getränk am Nachmittag' },
+        { word: 'KUCHEN', hint: 'Süßes Gebäck zum Sonntagskaffee' },
+        { word: 'VOGEL', hint: 'Tier mit Federn, das fliegen kann' },
+        { word: 'TULPE', hint: 'Bunte Frühlingsblume aus der Zwiebel' },
+        { word: 'HONIG', hint: 'Süßer, goldener Aufstrich von Bienen' },
+        { word: 'WOLKE', hint: 'Schwebt weiß oder grau am Himmel' },
+        { word: 'STERN', hint: 'Funkelt nachts hoch über uns' },
+        { word: 'BIRNE', hint: 'Süßes Obst mit schmalem Hals' },
+        { word: 'SCHUH', hint: 'Trägt man zum Spazierengehen am Fuß' },
+        { word: 'STUHL', hint: 'Darauf setzt man sich am Tisch' },
+        { word: 'LAMPE', hint: 'Spendet abends gemütliches Licht' },
+        { word: 'BRIEF', hint: 'Wird mit einer Marke verschickt' },
+        { word: 'BROT', hint: 'Knuspriges Grundnahrungsmittel vom Bäcker' },
+        { word: 'HERZ', hint: 'Schlägt in der Brust und steht für Liebe' },
+        { word: 'REGEN', hint: 'Tropfen, die aus Wolken fallen' },
+        { word: 'WIESE', hint: 'Grüne Fläche mit Gänseblümchen' },
+        { word: 'KATZE', hint: 'Schnurrt zufrieden auf dem Sofa' },
+        { word: 'TEICH', hint: 'Kleines Wasser im Garten für Fische' }
+      ];
+
+      const TILE_COLORS = ['#2e7d32', '#1565c0', '#7b1fa2', '#ef6c00'];
 
       function shuffle(arr) {
-        var copy = arr.slice();
-        for (var i = copy.length - 1; i > 0; i--) {
-          var j = Math.floor(Math.random() * (i + 1));
-          var tmp = copy[i];
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = copy[i];
           copy[i] = copy[j];
           copy[j] = tmp;
         }
         return copy;
       }
 
-      // Sanfte Web-Audio-Klänge
-      var Sound = {
-        enabled: true,
-        ctx: null,
-        init: function () {
-          try {
-            if (!this.ctx) {
-              var Ctx = window.AudioContext || window.webkitAudioContext;
-              if (Ctx) this.ctx = new Ctx();
-            }
-            if (this.ctx && this.ctx.state === "suspended") {
-              this.ctx.resume();
-            }
-          } catch (e) {}
-        },
-        tone: function (freq, dur, vol, delay) {
-          if (!this.enabled) return;
-          try {
-            this.init();
-            if (!this.ctx) return;
-            var now = this.ctx.currentTime + (delay || 0);
-            var osc = this.ctx.createOscillator();
-            var gain = this.ctx.createGain();
-            osc.type = "sine";
-            osc.frequency.setValueAtTime(freq, now);
-            gain.gain.setValueAtTime(0.0001, now);
-            gain.gain.linearRampToValueAtTime(vol || 0.08, now + 0.02);
-            gain.gain.exponentialRampToValueAtTime(0.0001, now + (dur || 0.24));
-            osc.connect(gain);
-            gain.connect(this.ctx.destination);
-            osc.start(now);
-            osc.stop(now + (dur || 0.24) + 0.02);
-          } catch (e) {}
-        },
-        click: function () { this.tone(440, 0.08, 0.05, 0); },
-        good: function () {
-          this.tone(523.25, 0.22, 0.08, 0);
-          this.tone(659.25, 0.28, 0.08, 0.09);
-        },
-        soft: function () { this.tone(240, 0.22, 0.06, 0); },
-        finish: function () {
-          this.tone(523.25, 0.22, 0.08, 0);
-          this.tone(659.25, 0.22, 0.08, 0.1);
-          this.tone(783.99, 0.35, 0.09, 0.2);
-        }
+      // =================================================================
+      // NAVIGATION & HEADER
+      // =================================================================
+      const views = {
+        menu: document.getElementById('viewMenu'),
+        memSetup: document.getElementById('viewMemSetup'),
+        memGame: document.getElementById('viewMemGame'),
+        quiz: document.getElementById('viewQuiz'),
+        word: document.getElementById('viewWord')
       };
+      const btnBackMenu = document.getElementById('btnBackMenu');
+      const btnSound = document.getElementById('btnSound');
+      const soundIcon = document.getElementById('soundIcon');
+      const soundText = document.getElementById('soundText');
 
-      // =================================================================
-      // 1. MEMORY-SYMBOLE (64 eindeutige, große Motive – ohne Kategorien)
-      // =================================================================
-      var MEMORY_SYMBOLS = [
-        "🌻","🌹","🌷","🌼","🌲","🌳","🍄","🍂","☀️","🌈","🍀","🌰","🌸","🌺","🌿","🍃",
-        "🍎","🍐","🍒","🍓","🍇","🍋","🥕","🍞","🧀","🍯","🍰","🥨","🍌","🍊","🍉","🌽",
-        "🐦","🦋","🐝","🐞","🐕","🐈","🐇","🦔","🐿️","🦆","🐎","🦉","🐑","🐄","🐸","🐟",
-        "☕","🫖","🏡","🕰️","📚","👓","🔑","☂️","🎸","🎹","🎺","🚲","🔔","🕯️","✉️","🎈"
-      ];
+      let activeTimer = null;
+      function clearTimer() {
+        if (activeTimer) {
+          clearTimeout(activeTimer);
+          activeTimer = null;
+        }
+      }
 
-      // =================================================================
-      // 2. WISSENS-QUIZ: 400 FRAGEN (je genau 2 Antworten, gemischt)
-      // =================================================================
-      var QUIZ_DATA = [];
-      function addQ(q, right, wrong) {
-        var flip = Math.random() < 0.5;
-        QUIZ_DATA.push({
-          q: q,
-          o: flip ? [wrong, right] : [right, wrong],
-          a: flip ? 1 : 0
+      function showView(name) {
+        clearTimer();
+        Object.keys(views).forEach(function (k) {
+          views[k].classList.toggle('hidden', k !== name);
         });
+        btnBackMenu.classList.toggle('hidden', name === 'menu');
       }
 
-      var RAW_QUESTIONS = [
-        // Sprichwörter & Redensarten (50)
-        ["Morgenstund hat … im Mund.", "Gold", "Silber"],
-        ["Aller Anfang ist …", "schwer", "leicht"],
-        ["Übung macht den …", "Meister", "Schüler"],
-        ["Lügen haben kurze …", "Beine", "Arme"],
-        ["Wie man in den Wald hineinruft, so …", "schallt es heraus", "bleibt es still"],
-        ["Der Apfel fällt nicht weit vom …", "Stamm", "Garten"],
-        ["Wer rastet, der …", "rostet", "lacht"],
-        ["In der Ruhe liegt die …", "Kraft", "Eile"],
-        ["Eile mit …", "Weile", "Hast"],
-        ["Ende gut, alles …", "gut", "vorbei"],
-        ["Stille Wasser sind …", "tief", "flach"],
-        ["Wer zuletzt lacht, lacht am …", "besten", "lautesten"],
-        ["Viele Köche verderben den …", "Brei", "Tisch"],
-        ["Kleider machen …", "Leute", "Wetter"],
-        ["Ohne Fleiß kein …", "Preis", "Regen"],
-        ["Reden ist Silber, Schweigen ist …", "Gold", "Kupfer"],
-        ["Eine Schwalbe macht noch keinen …", "Sommer", "Herbst"],
-        ["Wer A sagt, muss auch … sagen.", "B", "Z"],
-        ["Besser den Spatz in der Hand als die … auf dem Dach.", "Taube", "Ente"],
-        ["Aufgeschoben ist nicht …", "aufgehoben", "vergessen"],
-        ["Man soll den Tag nicht vor dem … loben.", "Abend", "Mittag"],
-        ["Die Zeit heilt alle …", "Wunden", "Uhren"],
-        ["Irren ist …", "menschlich", "verboten"],
-        ["Guter Rat ist …", "teuer", "billig"],
-        ["Hunger ist der beste …", "Koch", "Freund"],
-        ["Doppelt hält …", "besser", "kürzer"],
-        ["Schuster, bleib bei deinen …", "Leisten", "Schuhen"],
-        ["Wer anderen eine Grube gräbt, fällt … hinein.", "selbst", "nie"],
-        ["Hochmut kommt vor dem …", "Fall", "Sieg"],
-        ["Aus den Augen, aus dem …", "Sinn", "Haus"],
-        ["Liebe geht durch den …", "Magen", "Garten"],
-        ["Der frühe Vogel fängt den …", "Wurm", "Fisch"],
-        ["Auch ein blindes Huhn findet mal ein …", "Korn", "Blatt"],
-        ["Kommt Zeit, kommt …", "Rat", "Schnee"],
-        ["Es ist noch kein Meister vom … gefallen.", "Himmel", "Stuhl"],
-        ["Nichts wird so heiß gegessen, wie es … wird.", "gekocht", "serviert"],
-        ["Wo Rauch ist, ist auch …", "Feuer", "Wasser"],
-        ["Wer im Glashaus sitzt, soll nicht mit … werfen.", "Steinen", "Blumen"],
-        ["Geteilte Freude ist … Freude.", "doppelte", "halbe"],
-        ["Geteiltes Leid ist … Leid.", "halbes", "doppeltes"],
-        ["Probieren geht über …", "Studieren", "Schlafen"],
-        ["Die Ausnahme bestätigt die …", "Regel", "Pause"],
-        ["In der Kürze liegt die …", "Würze", "Eile"],
-        ["Wer die Wahl hat, hat die …", "Qual", "Ruhe"],
-        ["Jeder ist seines Glückes …", "Schmied", "Bäcker"],
-        ["Alte Liebe rostet …", "nicht", "schnell"],
-        ["Wes Brot ich ess, des … ich sing.", "Lied", "Name"],
-        ["Ein Unglück kommt selten …", "allein", "morgens"],
-        ["Man lernt nie …", "aus", "mit"],
-        ["Was du heute kannst besorgen, das verschiebe nicht auf …", "morgen", "gestern"],
-        // Natur & Jahreszeiten (50)
-        ["Welche Jahreszeit folgt auf den Winter?", "Frühling", "Herbst"],
-        ["In welcher Jahreszeit verfärbt sich das Laub bunt?", "Herbst", "Frühling"],
-        ["Welcher Monat ist der kürzeste im Jahr?", "Februar", "April"],
-        ["Wie viele Jahreszeiten gibt es bei uns?", "Vier", "Drei"],
-        ["Wann sind die Tage am längsten?", "Im Sommer", "Im Winter"],
-        ["Womit atmen Bäume hauptsächlich?", "Mit ihren Blättern", "Mit der Rinde"],
-        ["Welche Blume dreht sich oft zur Sonne?", "Sonnenblume", "Tulpe"],
-        ["Welches Tier zieht im Herbst in den Süden?", "Storch", "Spatz"],
-        ["Was entsteht, wenn Regen auf Sonne trifft?", "Regenbogen", "Nebel"],
-        ["Aus welchem Wasser bestehen Meere?", "Salzwasser", "Süßwasser"],
-        ["Welcher Baum bleibt im Winter grün?", "Tanne", "Birke"],
-        ["Woran erkennt man eine Birke sofort?", "Weißer Stamm", "Rote Nadeln"],
-        ["Wann blühen Schneeglöckchen meistens?", "Vorfrühling", "Hochsommer"],
-        ["Welche Frucht wächst an der Eiche?", "Eichel", "Kastanie"],
-        ["Was brauchen Pflanzen zum Wachsen unbedingt?", "Licht und Wasser", "Salz und Wind"],
-        ["Welches Wetterphänomen donnert?", "Gewitter", "Nieselregen"],
-        ["Wie nennt man gefrorene Regentropfen im Sommer?", "Hagel", "Tau"],
-        ["Wo geht die Sonne morgens auf?", "Im Osten", "Im Westen"],
-        ["Wo geht die Sonne abends unter?", "Im Westen", "Im Norden"],
-        ["Welcher Monat hat 31 Tage?", "Juli", "Juni"],
-        ["Welcher Monat gehört zum Winter?", "Januar", "Mai"],
-        ["Was sammeln Bienen von den Blüten?", "Nektar", "Sand"],
-        ["Wie viele Monate hat ein Jahr?", "12", "10"],
-        ["Wie viele Tage hat eine normale Woche?", "7", "6"],
-        ["Welcher Baum trägt Kastanien?", "Kastanienbaum", "Weide"],
-        ["Was legt sich morgens oft als Nässe auf Gras?", "Tau", "Asche"],
-        ["Wie nennt man den Wechsel von Ebbe und Flut?", "Gezeiten", "Monsun"],
-        ["Welcher Stern wärmt unsere Erde?", "Die Sonne", "Der Polarstern"],
-        ["Was glitzert bei Kälte weiß auf Wiesen?", "Raureif", "Staub"],
-        ["Welche Jahreszeit bringt oft Maikäfer?", "Frühling", "Winter"],
-        ["Was bildet eine Raupe vor dem Schlüpfen?", "Kokon", "Nest"],
-        ["Welche Farbe hat reifer Löwenzahn?", "Gelb", "Blau"],
-        ["Was bläst man bei einer Pusteblume weg?", "Samen", "Blütenblätter"],
-        ["Welcher Vogel gilt als Frühlingsbote?", "Star oder Kuckuck", "Pinguin"],
-        ["In welchem Monat beginnt der Sommer astronomisch?", "Juni", "August"],
-        ["In welchem Monat ist Heiligabend?", "Dezember", "November"],
-        ["Welcher Wind fühlt sich angenehm warm an?", "Sommerbrise", "Eiswind"],
-        ["Was schwimmt auf einem ruhigen Teich?", "Seerose", "Kaktus"],
-        ["Welche Pilzfarbe hat der Fliegenpilz?", "Rot mit weißen Punkten", "Blau mit Streifen"],
-        ["Ist der Fliegenpilz essbar?", "Nein, giftig", "Ja, sehr lecker"],
-        ["Wie nennt man ein sehr großes stehendes Gewässer?", "See", "Bach"],
-        ["Welcher Wasserlauf ist größer?", "Ein Fluss", "Eine Pfütze"],
-        ["Woraus bestehen Wolken?", "Winzige Wassertröpfchen", "Watte"],
-        ["Was passiert mit Wasser bei 0 Grad Celsius?", "Es gefriert", "Es kocht"],
-        ["Bei welcher Temperatur kocht Wasser?", "100 Grad Celsius", "50 Grad Celsius"],
-        ["Welches Gas atmen wir ein?", "Sauerstoff", "Helium"],
-        ["Welche Himmelsrichtung liegt dem Norden gegenüber?", "Süden", "Osten"],
-        ["Wie heißt der hellste Körper am Nachthimmel?", "Der Mond", "Der Mars"],
-        ["Wann sieht man eine Sternschnuppe am besten?", "Nachts bei klarem Himmel", "Mittags bei Sonne"],
-        ["Wie nennt man ein Jahr mit 366 Tagen?", "Schaltjahr", "Sonnenjahr"],
-        // Musik & Kultur (50)
-        ["Wie viele Saiten hat eine klassische Gitarre?", "6", "4"],
-        ["Welches Instrument hat schwarze und weiße Tasten?", "Klavier", "Trompete"],
-        ["Womit spielt man eine Geige?", "Mit einem Bogen", "Mit einem Plektrum"],
-        ["Wer komponierte die „Kleine Nachtmusik“?", "Mozart", "Bach"],
-        ["Aus welchem Land stammt Johann Strauß?", "Österreich", "Italien"],
-        ["Welches Lied singt man oft an Heiligabend?", "Stille Nacht", "Alle meine Entchen"],
-        ["Wie nennt man eine Gruppe von Sängern?", "Chor", "Duett"],
-        ["Wie viele Musiker spielen in einem Quartett?", "Vier", "Drei"],
-        ["Welches Instrument steht oft groß in Kirchen?", "Orgel", "Blockflöte"],
-        ["Welchen Takt hat ein klassischer Walzer?", "Dreivierteltakt", "Viervierteltakt"],
-        ["Was nutzt ein Dirigent zum Taktschlagen?", "Taktstock", "Hammer"],
-        ["Welches Brüderpaar sammelte bekannte Hausmärchen?", "Brüder Grimm", "Gebrüder Wright"],
-        ["Wer ist der Dichter von „Faust“?", "Johann Wolfgang von Goethe", "Wilhelm Busch"],
-        ["Wer erfand „Max und Moritz“?", "Wilhelm Busch", "Friedrich Schiller"],
-        ["Welches Tier gehört zu den Bremer Stadtmusikanten?", "Esel", "Löwe"],
-        ["Wie viele Zwerge wohnen bei Schneewittchen?", "Sieben", "Fünf"],
-        ["Wer verliert beim Ball einen Schuh?", "Aschenputtel", "Dornröschen"],
-        ["Welches Mädchen besucht ihre Großmutter im Wald?", "Rotkäppchen", "Rapunzel"],
-        ["Was lässt Rapunzel vom Turm herunter?", "Ihr langes Haar", "Ein Seil"],
-        ["Wie nennt man ein Theaterstück mit Gesang?", "Oper", "Lesung"],
-        ["Welches Instrument bläst man mit Luft an?", "Flöte", "Harfe"],
-        ["Welches Instrument hat zwei große Felle zum Schlagen?", "Trommel", "Violine"],
-        ["Ergänze das Volkslied: „Am Brunnen vor dem …“", "Tore", "Hause"],
-        ["Ergänze das Lied: „Der Mai ist …“", "gekommen", "vorbei"],
-        ["Ergänze das Lied: „Im Frühtau zu …“", "Berge", "Talen"],
-        ["Ergänze das Lied: „Kein schöner Land in dieser …“", "Zeit", "Welt"],
-        ["Ergänze das Lied: „Hoch auf dem gelben …“", "Wagen", "Schlitten"],
-        ["Ergänze das Lied: „Alle Vögel sind schon …“", "da", "weg"],
-        ["Ergänze das Lied: „Hänschen klein ging …“", "allein", "zu zweit"],
-        ["Welches Werk stammt von Ludwig van Beethoven?", "Ode an die Freude", "Die Vier Jahreszeiten"],
-        ["Wer schrieb „Die Vier Jahreszeiten“?", "Antonio Vivaldi", "Franz Schubert"],
-        ["Wie nennt man die 5 Linien für Musikzeichen?", "Notensystem", "Gitter"],
-        ["Was zeigt ein Kreuz oder b vor einer Note?", "Tonhöhe ändern", "Lautstärke"],
-        ["Wer malte die „Mona Lisa“?", "Leonardo da Vinci", "Caspar David Friedrich"],
-        ["Welches berühmte Volksfest findet in München statt?", "Oktoberfest", "Kieler Woche"],
-        ["Was schaut man im Kino auf der Leinwand an?", "Filme", "Bücher"],
-        ["Wo leiht man sich kostenlos viele Bücher aus?", "Bibliothek", "Bäckerei"],
-        ["Wie heißt der Held in „Die Zauberflöte“?", "Tamino", "Pinocchio"],
-        ["Welches Instrument trägt man beim Marsch oft vor dem Bauch?", "Akkordeon oder Trommel", "Konzertflügel"],
-        ["Was bedeutet „piano“ in der Musik?", "Leise", "Sehr laut"],
-        ["Was bedeutet „forte“ in der Musik?", "Laut", "Langsam"],
-        ["Wie nennt man ein sehr großes Musikensemble?", "Orchester", "Duo"],
-        ["Welches Holzblasinstrument klingt besonders warm?", "Klarinette", "Tuba"],
-        ["Wer schrieb „Der Knabe im Moor“?", "Annette von Droste-Hülshoff", "Astrid Lindgren"],
-        ["Wer schrieb „Pippi Langstrumpf“?", "Astrid Lindgren", "Erich Kästner"],
-        ["Wer schrieb „Emil und die Detektive“?", "Erich Kästner", "Theodor Fontane"],
-        ["Wie nennt man ein Lied zum Einschlafen?", "Wiegenlied", "Marschlied"],
-        ["Was ist ein Duett?", "Musik für zwei", "Musik für zwölf"],
-        ["Welcher Feiertag wird mit bunten Ostereiern gefeiert?", "Ostern", "Pfingsten"],
-        ["Welches Instrument zupft man im Orchester hochkant?", "Harfe", "Posaune"],
-        // Alltag & Wissen (50)
-        ["Wie viele Minuten hat eine Stunde?", "60", "100"],
-        ["Wie viele Stunden hat ein Tag?", "24", "12"],
-        ["Wie viele Sekunden hat eine Minute?", "60", "30"],
-        ["Welche Farbe hat eine reife Banane?", "Gelb", "Blau"],
-        ["Womit schneidet man Papier am einfachsten?", "Schere", "Löffel"],
-        ["Welches Werkzeug braucht man für einen Nagel?", "Hammer", "Pinsel"],
-        ["Was hilft bei Regen draußen am besten?", "Regenschirm", "Sonnenbrille"],
-        ["Welche Währung nutzt man in Deutschland?", "Euro", "Franken"],
-        ["Wie nennt man die kleine Marke auf einem Brief?", "Briefmarke", "Eintrittskarte"],
-        ["Welche Telefonnummer hat die Feuerwehr in Deutschland?", "112", "110"],
-        ["Welche Telefonnummer hat die Polizei in Deutschland?", "110", "112"],
-        ["Wie viele Ziffern hat eine klassische Uhr auf dem Zifferblatt?", "12", "10"],
-        ["Wohin legt man den Kopf beim Schlafen?", "Kissen", "Teppich"],
-        ["Was gehört zum klassischen Kaffee-Gedeck?", "Tasse und Untertasse", "Suppenschüssel"],
-        ["Womit putzt man sich die Zähne?", "Zahnbürste", "Kamm"],
-        ["Was trägt man bei Kälte um den Hals?", "Schal", "Gürtel"],
-        ["Welches Kleidungsstück schützt die Hände im Winter?", "Handschuhe", "Socken"],
-        ["Was zeigt ein Thermometer an?", "Temperatur", "Uhrzeit"],
-        ["Was zeigt eine Waage an?", "Gewicht", "Länge"],
-        ["Wie viele Zentimeter hat ein Meter?", "100", "50"],
-        ["Wie viele Gramm hat ein Kilogramm?", "1000", "500"],
-        ["Wie viele Tage hat der April?", "30", "31"],
-        ["Womit kehrt man Laub auf dem Hof zusammen?", "Besen oder Rechen", "Kochlöffel"],
-        ["Was hängt man vor das Fenster gegen Sonne?", "Vorhang", "Spiegel"],
-        ["Welches Gerät kühlt Lebensmittel zu Hause?", "Kühlschrank", "Backofen"],
-        ["Wo wäscht man schmutzige Wäsche?", "Waschmaschine", "Toaster"],
-        ["Womit bügelt man ein Hemd glatt?", "Bügeleisen", "Föhn"],
-        ["Was schaltet man abends ein, um im Zimmer zu lesen?", "Lampe", "Wecker"],
-        ["Was braucht man, um eine verschlossene Tür zu öffnen?", "Schlüssel", "Lineal"],
-        ["Wie nennt man den Raum unter dem Dach?", "Dachboden", "Keller"],
-        ["Wie nennt man das Stockwerk unter der Erde?", "Keller", "Balkon"],
-        ["Was trägt man bei strahlendem Sonnenschein für die Augen?", "Sonnenbrille", "Mütze"],
-        ["Wie heißt der erste Tag der Arbeitswoche?", "Montag", "Sonntag"],
-        ["Welcher Tag kommt direkt nach Freitag?", "Samstag", "Donnerstag"],
-        ["Was nutzt man zum Schreiben auf Papier?", "Stift", "Kelle"],
-        ["Wie nennt man die Brille zum Lesen in der Nähe?", "Lesebrille", "Taucherbrille"],
-        ["Welches Verkehrsmittel fährt auf Schienen?", "Zug", "Fahrrad"],
-        ["Wo steigen Reisende in den Zug ein?", "Bahnhof", "Hafen"],
-        ["Was bedeutet Grün an der Fußgängerampel?", "Gehen", "Stehen bleiben"],
-        ["Was trägt man beim Radfahren auf dem Kopf zur Sicherheit?", "Helm", "Hut"],
-        ["Woraus besteht ein normaler Spiegel?", "Glas", "Stoff"],
-        ["Womit rührt man Zucker im Kaffee um?", "Teelöffel", "Gabel"],
-        ["Welche Form hat ein normales Hühnerei?", "Oval", "Quadratisch"],
-        ["Was macht ein Wecker morgens?", "Klingeln", "Kochen"],
-        ["Wo hebt man Geld ab?", "Bank oder Geldautomat", "Apotheke"],
-        ["Wo kauft man Medikamente ein?", "Apotheke", "Gärtnerei"],
-        ["Wo kauft man frisches Brot ein?", "Bäckerei", "Metzgerei"],
-        ["Wo kauft man frische Blumen ein?", "Blumenladen", "Post"],
-        ["Welcher Feiertag ist am 1. Januar?", "Neujahr", "Erntedank"],
-        ["Wie nennt man das kleine Heft für Termine?", "Kalender", "Kochbuch"],
-        // Geschichte & Heimat (50)
-        ["Wie heißt die Hauptstadt von Deutschland?", "Berlin", "München"],
-        ["Wie heißt das berühmte Tor in Berlin?", "Brandenburger Tor", "Holstentor"],
-        ["Welcher große Fluss fließt durch Köln?", "Rhein", "Elbe"],
-        ["Welcher Fluss fließt durch Dresden?", "Elbe", "Rhein"],
-        ["Welcher Fluss fließt durch Hamburg?", "Elbe", "Donau"],
-        ["Welche berühmte Kirche steht in Köln?", "Kölner Dom", "Frauenkirche"],
-        ["In welcher Stadt steht die Frauenkirche?", "Dresden", "Bremen"],
-        ["In welchem Bundesland liegt München?", "Bayern", "Hessen"],
-        ["Wie heißt die größte deutsche Insel?", "Rügen", "Sylt"],
-        ["Welche zwei Meere grenzen an Deutschland?", "Nordsee und Ostsee", "Mittelmeer und Atlantik"],
-        ["Wie heißt der höchste Berg Deutschlands?", "Zugspitze", "Brocken"],
-        ["In welchem Gebirge liegt der Brocken?", "Harz", "Schwarzwald"],
-        ["Wie heißt die Hauptstadt von Österreich?", "Wien", "Salzburg"],
-        ["Wie heißt die Hauptstadt der Schweiz?", "Bern", "Zürich"],
-        ["Wie heißt die Hauptstadt von Frankreich?", "Paris", "Rom"],
-        ["Wie heißt die Hauptstadt von Italien?", "Rom", "Madrid"],
-        ["Welches bekannte Märchenschloss steht in Bayern?", "Neuschwanstein", "Wartburg"],
-        ["Wo übersetzte Martin Luther das Neue Testament?", "Wartburg", "Sanssouci"],
-        ["In welcher Stadt steht das Holstentor?", "Lübeck", "Rostock"],
-        ["Wo sind die berühmten Kuckucksuhren zu Hause?", "Schwarzwald", "Spreewald"],
-        ["Welches Tier steht im Wappen von Berlin?", "Bär", "Adler"],
-        ["Welcher Vogel ist das deutsche Wappentier?", "Bundesadler", "Schwan"],
-        ["Aus welchen drei Farben besteht die deutsche Flagge?", "Schwarz, Rot, Gold", "Blau, Weiß, Rot"],
-        ["In welchem Jahr fiel die Berliner Mauer?", "1989", "1979"],
-        ["Wann ist der Tag der Deutschen Einheit?", "3. Oktober", "1. Mai"],
-        ["Wie hieß die Währung in Deutschland vor dem Euro?", "Deutsche Mark", "Schilling"],
-        ["Wer erfand den Buchdruck mit beweglichen Lettern?", "Johannes Gutenberg", "Carl Benz"],
-        ["Wer baute eines der ersten Autos in Deutschland?", "Carl Benz", "Albert Einstein"],
-        ["Wer entwickelte die Relativitätstheorie?", "Albert Einstein", "Werner von Siemens"],
-        ["Womit reiste man vor der Eisenbahn meist weit?", "Pferdekutsche", "U-Bahn"],
-        ["Was bauten die alten Ägypter als Grabmäler?", "Pyramiden", "Wolkenkratzer"],
-        ["Wie hieß das große Reich mit Hauptstadt Rom?", "Römisches Reich", "Wikingerreich"],
-        ["Woraus bauten die Römer feste Straßen?", "Steine", "Holzbretter"],
-        ["Wie nennt man alte Ritterwohnungen auf Bergen?", "Burgen", "Fabriken"],
-        ["Was umgab früher eine Burg zum Schutz?", "Burggraben", "Spielplatz"],
-        ["Wie heißt der große See im Dreiländereck D/A/CH?", "Bodensee", "Chiemsee"],
-        ["Wo fährt man mit Kähnen durch viele Wasserarme?", "Spreewald", "Eifel"],
-        ["Welche Stadt ist als große Hansestadt an der Elbe bekannt?", "Hamburg", "Stuttgart"],
-        ["Welche Stadt ist bekannt für den Zwinger?", "Dresden", "Kiel"],
-        ["In welcher Stadt steht die bekannte Roland-Statue?", "Bremen", "Hannover"],
-        ["Wie heißt die Hauptstadt von Thüringen?", "Erfurt", "Jena"],
-        ["Wie heißt die Hauptstadt von Sachsen?", "Dresden", "Leipzig"],
-        ["Wie heißt die Hauptstadt von Baden-Württemberg?", "Stuttgart", "Freiburg"],
-        ["Wie heißt die Hauptstadt von Hessen?", "Wiesbaden", "Kassel"],
-        ["Welche berühmte Dichterstadt liegt in Thüringen?", "Weimar", "Passau"],
-        ["Welches Schloss ließ Friedrich der Große in Potsdam bauen?", "Sanssouci", "Schönbrunn"],
-        ["Welcher Kontinent liegt direkt südlich von Europa?", "Afrika", "Australien"],
-        ["Wie viele Bundesländer hat Deutschland?", "16", "12"],
-        ["Wo tagt der Deutsche Bundestag?", "Reichstagsgebäude in Berlin", "Rathaus in München"],
-        ["Was steht am 1. Mai traditionell auf vielen Dorfplätzen?", "Maibaum", "Weihnachtsbaum"],
-        // Küche, Garten & Tierwelt (50)
-        ["Aus welchem Tier gewinnen wir unsere meiste Trinkmilch?", "Kuh", "Pferd"],
-        ["Welches Tier liefert uns Frühstückseier?", "Huhn", "Schaf"],
-        ["Aus welchem Tier erhalten wir Schafwolle?", "Schaf", "Ziege"],
-        ["Welches kleine Insekt stellt Honig her?", "Biene", "Wespe"],
-        ["Wie nennt man das Haus der Bienen?", "Bienenstock", "Bau"],
-        ["Welches Tier trägt einen kleinen Stachelpanzer im Garten?", "Igel", "Hase"],
-        ["Welches Tier vergräbt gern Nüsse für den Winter?", "Eichhörnchen", "Ente"],
-        ["Welches Tier hat ein besonders großes Geweih?", "Hirsch", "Fuchs"],
-        ["Welcher Vogel kann auch nachts lautlos fliegen?", "Eule", "Amsel"],
-        ["Welches Haustier schnurrt, wenn es zufrieden ist?", "Katze", "Hund"],
-        ["Welches Haustier bellt gern zur Begrüßung?", "Hund", "Kaninchen"],
-        ["Welches Tier hat ein kleines Haus auf dem Rücken?", "Schnecke", "Frosch"],
-        ["Wo lebt ein Maulwurf meistens?", "Unter der Erde", "Auf dem Baum"],
-        ["Welches Gartentier lockert nützlich die Erde auf?", "Regenwurm", "Fliege"],
-        ["Was pflanzt man im Herbst für bunte Tulpen im Frühling?", "Zwiebeln", "Steine"],
-        ["Womit gießt man die Blumen im Garten?", "Gießkanne", "Besen"],
-        ["Womit schneidet man die Rasenkante oder Zweige?", "Gartenschere", "Kochlöffel"],
-        ["Welches Kraut duftet im Kräutergarten wunderbar violett?", "Lavendel", "Petersilie"],
-        ["Welches Gewürz schmeckt in der Kartoffelsuppe oft gut?", "Majoran oder Petersilie", "Vanille"],
-        ["Welches Obst ist typisch für einen Apfelkuchen?", "Äpfel", "Gurken"],
-        ["Aus welcher Frucht werden Rosinen getrocknet?", "Weintraube", "Birne"],
-        ["Welche Farbe hat eine reife Tomate meistens?", "Rot", "Blau"],
-        ["Welche Farbe hat eine Möhre (Karotte)?", "Orange", "Lila"],
-        ["Woraus besteht klassischer Quark?", "Milch", "Mehl"],
-        ["Womit backt man Brot meist locker auf?", "Hefe oder Sauerteig", "Essig"],
-        ["Was schlägt man für die Tortendekoration steif?", "Sahne", "Wasser"],
-        ["Welches Gewürz macht Milchreis besonders lecker?", "Zimt", "Pfeffer"],
-        ["Was braucht man, um eine Suppe zu löffeln?", "Esslöffel", "Messer"],
-        ["In welchem Geschirr brät man Bratkartoffeln?", "Pfanne", "Sieb"],
-        ["Womit gießt man das Kochwasser von Nudeln ab?", "Sieb", "Schneebesen"],
-        ["Welches Werkzeug nutzt man zum Teig ausrollen?", "Nudelholz", "Korkenzieher"],
-        ["Welches Tier schwimmt im Teich und quakt laut?", "Frosch", "Katze"],
-        ["Welches Tier hat einen langen roten Schnabel und klappert?", "Storch", "Taube"],
-        ["Wie nennt man das Baby einer Katze?", "Kätzchen", "Fohlen"],
-        ["Wie nennt man das Baby eines Pferdes?", "Fohlen", "Kalb"],
-        ["Wie nennt man das Baby einer Kuh?", "Kalb", "Lamm"],
-        ["Wie nennt man das Baby eines Schafes?", "Lamm", "Ferkel"],
-        ["Wie nennt man das Baby eines Schweines?", "Ferkel", "Küken"],
-        ["Wie nennt man das Baby eines Huhns?", "Küken", "Welpe"],
-        ["Wie nennt man das Baby eines Hundes?", "Welpe", "Lamm"],
-        ["Welcher Vogel legt seine Eier oft in fremde Nester?", "Kuckuck", "Amsel"],
-        ["Welcher Käfer hat rote Flügel mit schwarzen Punkten?", "Marienkäfer", "Hirschkäfer"],
-        ["Welches Gemüse bringt beim Schneiden Tränen in die Augen?", "Zwiebel", "Salat"],
-        ["Welche Beere wächst hoch an Ranken im Garten?", "Brombeere oder Himbeere", "Kartoffel"],
-        ["Wo wachsen Kartoffeln?", "In der Erde", "Am Baum"],
-        ["Welche Nüsse versteckt das Eichhörnchen im Herbst?", "Haselnüsse und Walnüsse", "Erdbeeren"],
-        ["Welches Getränk trinkt man morgens oft mit Milch oder Zucker?", "Kaffee", "Essig"],
-        ["Aus welchem Getreide backt man das klassische Weißbrot?", "Weizen", "Reis"],
-        ["Wie nennt man eingekochtes Obst fürs Frühstücksbrot?", "Marmelade", "Soße"],
-        ["Welches Tier hilft dem Gärtner gegen Blattläuse?", "Marienkäfer", "Raupe"],
-        // 100 zusätzliche gemischte Fragen (gesamt: 400)
-        ["Wie nennt man die Zeit zwischen Sonnenuntergang und Nacht?", "Dämmerung", "Mittag"],
-        ["Welcher Vogel ist bekannt für sein lautes „Kuckuck“-Rufen?", "Kuckuck", "Amsel"],
-        ["Wie viele Beine hat eine Spinne?", "8", "6"],
-        ["Wie viele Beine hat ein Marienkäfer?", "6", "8"],
-        ["Welches Obst ist typisch als gebrannte Nascherei auf dem Weihnachtsmarkt?", "Mandeln", "Kirschen"],
-        ["Was trägt man im Regen an den Füßen?", "Gummistiefel", "Hausschuhe"],
-        ["Welches Gewürz ist klassisch gelb und kommt im Curry vor?", "Kurkuma", "Kakao"],
-        ["Aus welchem Land stammt die Pizza ursprünglich?", "Italien", "Spanien"],
-        ["Welches Getränk wird aus gepressten Äpfeln gemacht?", "Apfelsaft", "Kakao"],
-        ["Wie heißt das große Gebirge zwischen Frankreich und Italien?", "Alpen", "Harz"],
-        ["Welches Tier baut aus Zweigen Dämme in Flüssen?", "Biber", "Igel"],
-        ["Wie nennt man die junge Pflanze aus einem Samen?", "Keimling", "Wurzel"],
-        ["Welcher Monat kommt direkt nach dem März?", "April", "Februar"],
-        ["Welcher Monat liegt genau zwischen Oktober und Dezember?", "November", "September"],
-        ["Wie nennt man ein Haus, das auf dem Wasser schwimmt?", "Hausboot", "Zelt"],
-        ["Womit misst man im Alltag die Länge eines Brettes?", "Zollstock oder Maßband", "Waage"],
-        ["Welches Küchengerät toastet Brotscheiben knusprig?", "Toaster", "Mixer"],
-        ["Was nutzt man, um Suppe heiß aus dem Topf zu schöpfen?", "Schöpfkelle", "Gabel"],
-        ["Welches Tier hat einen langen Rüssel?", "Elefant", "Giraffe"],
-        ["Welches Tier hat einen besonders langen Hals?", "Giraffe", "Pinguin"],
-        ["Welcher Vogel kann nicht fliegen, aber wunderbar schwimmen?", "Pinguin", "Adler"],
-        ["In welcher Jahreszeit findet meist die Getreideernte statt?", "Sommer", "Winter"],
-        ["Welches heiße Wintergetränk gibt es oft auf dem Weihnachtsmarkt?", "Glühwein oder Punsch", "Eistee"],
-        ["Was benutzt man zum Umrühren von Teig in der Schüssel?", "Rührlöffel", "Messer"],
-        ["Welches Tier liefert feine Angora- oder Kaschmirwolle?", "Ziege oder Kaninchen", "Hund"],
-        ["Wie nennt man die bunte Fahne vor einem Rathaus?", "Flagge", "Decke"],
-        ["Welches Werkzeug nutzt ein Schreiner zum Glätten von Holz?", "Hobel", "Löffel"],
-        ["Wie nennt man eine kleine Straße ohne Durchgang?", "Sackgasse", "Autobahn"],
-        ["Was zeigt ein Kompass immer zuverlässig an?", "Norden", "Süden"],
-        ["Welcher Stern ist der Erde am nächsten?", "Sonne", "Polarstern"],
-        ["Wie nennt man den Platz vor einer Kirche oft?", "Kirchplatz", "Bahnhof"],
-        ["Welches Obst wächst auf Palmen?", "Kokosnuss oder Dattel", "Birne"],
-        ["Was braucht man für eine heiße Tasse Tee?", "Heißes Wasser", "Kaltes Öl"],
-        ["Welcher Wochentag liegt genau in der Mitte der Arbeitswoche?", "Mittwoch", "Montag"],
-        ["Wie nennt man Samstag und Sonntag zusammen?", "Wochenende", "Feierabend"],
-        ["Womit schließt man einen Briefumschlag sicher?", "Mit Kleber", "Mit Wasserfarbe"],
-        ["Was trägt man beim Kochen, damit die Kleidung sauber bleibt?", "Schürze", "Schal"],
-        ["Welches Musikinstrument hat eine Zugstange?", "Posaune", "Klavier"],
-        ["Wie nennt man ein leises Musikstück am Abend?", "Serenade oder Ständchen", "Fanfare"],
-        ["Welcher deutsche Fluss mündet in die Nordsee?", "Weser", "Donau"],
-        ["In welches Meer mündet die Donau?", "Schwarzes Meer", "Nordsee"],
-        ["Wie heißt die Hauptstadt von Spanien?", "Madrid", "Lissabon"],
-        ["Wie heißt die Hauptstadt von Portugal?", "Lissabon", "Madrid"],
-        ["Wie heißt die Hauptstadt von Griechenland?", "Athen", "Wien"],
-        ["Wie heißt die Hauptstadt von Dänemark?", "Kopenhagen", "Oslo"],
-        ["Wie heißt die Hauptstadt von Schweden?", "Stockholm", "Helsinki"],
-        ["Wie heißt die Hauptstadt von Norwegen?", "Oslo", "Stockholm"],
-        ["Wie heißt die Hauptstadt der Niederlande?", "Amsterdam", "Brüssel"],
-        ["Wie heißt die Hauptstadt von Belgien?", "Brüssel", "Amsterdam"],
-        ["Wie heißt die Hauptstadt von Polen?", "Warschau", "Prag"],
-        ["Wie heißt die Hauptstadt von Tschechien?", "Prag", "Warschau"],
-        ["Welches Tier gilt als Symbol für den Frieden?", "Taube", "Rabe"],
-        ["Welches Tier trägt ein weißes Fell und lebt am Nordpol?", "Eisbär", "Braunbär"],
-        ["Wie nennt man das Nest eines Adlers?", "Horst", "Höhle"],
-        ["Wie nennt man die Spur eines Tieres im Schnee?", "Fährte", "Welle"],
-        ["Was wächst in einem Weinberg?", "Weintrauben", "Kartoffeln"],
-        ["Wie nennt man die Person, die Brot backt?", "Bäcker", "Schneider"],
-        ["Wie nennt man die Person, die Kleidung näht?", "Schneider", "Tischler"],
-        ["Wie nennt man die Person, die Möbel aus Holz baut?", "Tischler oder Schreiner", "Maler"],
-        ["Wie nennt man die Person, die ein Haus verputzt?", "Maurer", "Gärtner"],
-        ["Wie nennt man die Person, die Blumen und Bäume pflegt?", "Gärtner", "Bäcker"],
-        ["Wie nennt man die Person, die ein Orchester leitet?", "Dirigent", "Pilot"],
-        ["Wie nennt man die Person, die ein Flugzeug steuert?", "Pilot", "Kapitän"],
-        ["Wie nennt man die Person, die ein Schiff führt?", "Kapitän", "Lokführer"],
-        ["Wie nennt man die Person, die eine Lokomotive fährt?", "Lokführer", "Bäcker"],
-        ["Was sammelt man in einem Fotoalbum?", "Fotos", "Steine"],
-        ["Was trägt man im Sommer oft als leichte Schuhe?", "Sandalen", "Winterstiefel"],
-        ["Womit schaltet man den Fernseher vom Sofa aus ein?", "Fernbedienung", "Wecker"],
-        ["Was ist ein anderes Wort für „Brötchen“ in Süddeutschland?", "Semmel", "Torte"],
-        ["Was ist ein anderes Wort für „Kartoffel“ in manchen Regionen?", "Erdapfel", "Apfel"],
-        ["Welches Gemüse wird oft zu Sauerkraut verarbeitet?", "Weißkohl", "Spinat"],
-        ["Aus welchem Gemüse wird klassisches Püree gemacht?", "Kartoffeln", "Gurken"],
-        ["Welches Obst verwendet man für klassisches Kompott?", "Äpfel oder Birnen", "Zwiebeln"],
-        ["Was ist ein freundliches Wort für „Mittagsschlaf“?", "Nickerchen", "Spaziergang"],
-        ["Wie nennt man das Fest am 6. Dezember?", "Nikolaus", "Pfingsten"],
-        ["Welches Datum ist der Tag vor Heiligabend?", "23. Dezember", "25. Dezember"],
-        ["Wie nennt man die Zeit vor Weihnachten mit vier Kerzen?", "Advent", "Osterzeit"],
-        ["Welche Farbe hat eine klassische Kerze am Adventskranz oft?", "Rot", "Schwarz"],
-        ["Welcher Baum wird an Weihnachten geschmückt?", "Tannenbaum", "Birke"],
-        ["Was hängt man an Weihnachten oft als Kugel an den Baum?", "Christbaumkugel", "Tennisball"],
-        ["Welches Tier zieht traditionell den Schlitten des Weihnachtsmanns?", "Rentier", "Pferd"],
-        ["Was versteckt man an Ostern im Garten?", "Ostereier", "Kastanien"],
-        ["Welches Tier bringt an Ostern die bunten Eier?", "Osterhase", "Osterfuchs"],
-        ["Was singt man morgens zum Geburtstag?", "Ein Geburtstagslied", "Ein Wiegenlied"],
-        ["Was steckt man auf eine Geburtstagstorte?", "Kerzen", "Blumen"],
-        ["Was wünscht man sich, wenn man die Kerzen ausbläst?", "Einen Wunsch", "Regen"],
-        ["Wie nennt man ein Jubiläum nach 25 Ehejahren?", "Silberhochzeit", "Goldene Hochzeit"],
-        ["Wie nennt man ein Jubiläum nach 50 Ehejahren?", "Goldene Hochzeit", "Silberhochzeit"],
-        ["Wie nennt man die Zeit, in der man nicht mehr arbeiten muss?", "Ruhestand", "Schulzeit"],
-        ["Was macht man gern nach dem Mittagessen bei schönem Wetter?", "Spaziergang", "Schneeschippen"],
-        ["Welches Spiel spielt man mit 32 Figuren auf 64 Feldern?", "Schach", "Halma"],
-        ["Welches Spiel spielt man mit Würfeln und 4 bunten Figürchen?", "Mensch ärgere Dich nicht", "Domino"],
-        ["Welches Kartenspiel ist in Deutschland besonders beliebt?", "Skat", "Bingo"],
-        ["Was baut man aus bunten Puzzleteilen zusammen?", "Ein Bild", "Einen Turm"],
-        ["Was löst man gern in der Zeitung mit Waagerecht und Senkrecht?", "Kreuzworträtsel", "Fahrplan"],
-        ["Wie nennt man einen Weg durch den Wald zum Entspannen?", "Wanderweg", "Rollbahn"],
-        ["Was spendet an heißen Sommertagen wohltuenden Schatten?", "Ein großer Baum", "Eine Lampe"],
-        ["Was trinkt man bei Halsschmerzen oft warm mit Honig?", "Kräutertee", "Cola"],
-        ["Welches Gefühl schenkt ein freundliches Lächeln?", "Freude", "Ärger"],
-        ["Wie nennt man das bunte Glas in vielen alten Kirchenfenstern?", "Buntglas", "Pappe"]
-      ];
-      RAW_QUESTIONS.forEach(function (x) { addQ(x[0], x[1], x[2]); });
-
-      // =================================================================
-      // 3. WORT-SALAT: 210 VERTRAUTE DEUTSCHE WÖRTER MIT HINWEIS
-      // =================================================================
-      var WORD_SALAD_LIST = [
-        { word: "APFEL", hint: "Knackiges Obst vom Baum" },
-        { word: "BIRNE", hint: "Süßes Obst mit schmalem Hals" },
-        { word: "KIRSCHE", hint: "Kleines rotes Sommerobst" },
-        { word: "PFLAUME", hint: "Blaues Obst für Blechkuchen" },
-        { word: "BANANE", hint: "Gelbes, krummes Obst zum Schälen" },
-        { word: "ZITRONE", hint: "Sehr saures gelbes Zitrusobst" },
-        { word: "ORANGE", hint: "Süßes oranges Winterobst" },
-        { word: "TRAUBE", hint: "Wächst in Büscheln am Rebstock" },
-        { word: "MELONE", hint: "Große saftige Sommerfrucht" },
-        { word: "ERDBEERE", hint: "Rote Sommerfrucht mit feinen Nüsschen" },
-        { word: "SONNE", hint: "Wärmt uns tagsüber am Himmel" },
-        { word: "MOND", hint: "Leuchtet nachts am Himmel" },
-        { word: "STERN", hint: "Funkelt in klaren Nächten" },
-        { word: "WOLKE", hint: "Schwebt weiß oder grau über uns" },
-        { word: "REGEN", hint: "Fällt in Tropfen vom Himmel" },
-        { word: "SCHNEE", hint: "Weiße kalte Flocken im Winter" },
-        { word: "WIND", hint: "Bewegt die Blätter in den Bäumen" },
-        { word: "STURM", hint: "Sehr kräftiger, lauter Wind" },
-        { word: "NEBEL", hint: "Dichter Dunst über dem Boden" },
-        { word: "BLITZ", hint: "Heller Lichtstrahl beim Gewitter" },
-        { word: "GARTEN", hint: "Grünes Stück Land am Haus" },
-        { word: "BLUME", hint: "Bunte Pflanze mit schönen Blüten" },
-        { word: "ROSE", hint: "Duftende Blume mit Dornen" },
-        { word: "TULPE", hint: "Frühlingsblume aus einer Zwiebel" },
-        { word: "NELKE", hint: "Beliebte Blume mit feinem Duft" },
-        { word: "LILIE", hint: "Elegante Blume mit großen Blüten" },
-        { word: "DAHLIE", hint: "Prächtige späte Sommerblume" },
-        { word: "WIESE", hint: "Grüne Fläche mit Gras und Blumen" },
-        { word: "BAUM", hint: "Große Pflanze mit Stamm und Krone" },
-        { word: "EICHE", hint: "Kräftiger Baum, trägt Eicheln" },
-        { word: "BUCHE", hint: "Waldbaum mit glatter grauer Rinde" },
-        { word: "BIRKE", hint: "Baum mit weißem Stamm" },
-        { word: "TANNE", hint: "Immergrüner Nadelbaum" },
-        { word: "FICHTE", hint: "Hoher Nadelbaum im Wald" },
-        { word: "AHORN", hint: "Baum mit gezackten Blättern" },
-        { word: "LINDE", hint: "Schattiger Dorfbaum mit Duft" },
-        { word: "WEIDE", hint: "Baum mit biegsamen Ästen am Bach" },
-        { word: "WALD", hint: "Viele Bäume dicht beieinander" },
-        { word: "BUSCH", hint: "Niedrigeres Gehölz als ein Baum" },
-        { word: "HECKE", hint: "Grüne Grenze am Grundstück" },
-        { word: "KATZE", hint: "Beliebtes Haustier, das schnurrt" },
-        { word: "HUND", hint: "Treues Haustier, das bellt" },
-        { word: "PFERD", hint: "Großes Reittier mit Mähne" },
-        { word: "VOGEL", hint: "Tier mit Federn, das fliegt" },
-        { word: "ENTE", hint: "Wasservogel, der schnattert" },
-        { word: "GANS", hint: "Großer Wasservogel auf dem Hof" },
-        { word: "HUHN", hint: "Legt unsere Frühstückseier" },
-        { word: "HAHN", hint: "Kräht frühmorgens auf dem Hof" },
-        { word: "SCHAF", hint: "Gibt uns warme Wolle" },
-        { word: "ZIEGE", hint: "Nutztier mit kleinem Bart" },
-        { word: "MAUS", hint: "Sehr kleines Nagetier" },
-        { word: "IGEL", hint: "Stacheltier im Laubhaufen" },
-        { word: "HASE", hint: "Tier mit langen Ohren" },
-        { word: "FUCHS", hint: "Schlaues Waldtier mit rotem Fell" },
-        { word: "WOLF", hint: "Wilder Verwandter des Hundes" },
-        { word: "HIRSCH", hint: "Waldtier mit mächtigem Geweih" },
-        { word: "REH", hint: "Zierliches, scheues Waldtier" },
-        { word: "EULE", hint: "Nachtaktiver Vogel mit großen Augen" },
-        { word: "STORCH", hint: "Großer Vogel mit rotem Schnabel" },
-        { word: "FISCH", hint: "Schwimmt mit Flossen im Wasser" },
-        { word: "FROSCH", hint: "Grünes Tier im Teich, das quakt" },
-        { word: "BIENE", hint: "Fleißiges Insekt, macht Honig" },
-        { word: "HUMMEL", hint: "Pummeliges, brummendes Insekt" },
-        { word: "KÄFER", hint: "Kleines Insekt mit festem Panzer" },
-        { word: "WURM", hint: "Lockert die Gartenerde auf" },
-        { word: "TAUBE", hint: "Friedlicher Vogel in Parks" },
-        { word: "SPATZ", hint: "Kleiner Singvogel am Futterhaus" },
-        { word: "BROT", hint: "Grundnahrungsmittel vom Bäcker" },
-        { word: "SEMMEL", hint: "Anderes Wort für Brötchen" },
-        { word: "BREZEL", hint: "Gebäck mit Schlinge und Salz" },
-        { word: "KUCHEN", hint: "Süßes Gebäck zum Kaffee" },
-        { word: "TORTE", hint: "Festlicher Kuchen mit Creme" },
-        { word: "KEKS", hint: "Kleines knuspriges Gebäck" },
-        { word: "HONIG", hint: "Süßer Aufstrich von den Bienen" },
-        { word: "BUTTER", hint: "Streichfett aus Sahne fürs Brot" },
-        { word: "KÄSE", hint: "Herzhafter Belag aus Milch" },
-        { word: "MILCH", hint: "Weißes Getränk von der Kuh" },
-        { word: "SAHNE", hint: "Wird für Kuchen steif geschlagen" },
-        { word: "QUARK", hint: "Cremige Speise aus Milch" },
-        { word: "WURST", hint: "Herzhafter Belag vom Metzger" },
-        { word: "SUPPE", hint: "Warme Speise, die man löffelt" },
-        { word: "SALAT", hint: "Frisches grünes Gericht" },
-        { word: "NUDEL", hint: "Beliebte Beilage aus Teig" },
-        { word: "REIS", hint: "Kleine weiße Körner im Topf" },
-        { word: "GURKE", hint: "Längliches grünes Gemüse" },
-        { word: "TOMATE", hint: "Rotes rundes Fruchtgemüse" },
-        { word: "MÖHRE", hint: "Oranges Wurzelgemüse" },
-        { word: "BOHNE", hint: "Grünes Gemüse an Ranken" },
-        { word: "ERBSE", hint: "Kleine grüne Kügelchen" },
-        { word: "ZWIEBEL", hint: "Sorgt beim Schneiden für Tränen" },
-        { word: "LAUCH", hint: "Anderes Wort für Porree" },
-        { word: "KÜRBIS", hint: "Große orange Herbstfrucht" },
-        { word: "PILZ", hint: "Wächst gern im feuchten Wald" },
-        { word: "BEERE", hint: "Kleines saftiges Obst vom Strauch" },
-        { word: "ZUCKER", hint: "Macht Kaffee und Kuchen süß" },
-        { word: "MEHL", hint: "Feines Pulver zum Backen" },
-        { word: "SALZ", hint: "Wichtigstes weißes Gewürz" },
-        { word: "PFEFFER", hint: "Scharfes Gewürz aus Körnern" },
-        { word: "ZIMT", hint: "Duftendes Gewürz für Milchreis" },
-        { word: "ESSIG", hint: "Säuerlich für die Salatsauce" },
-        { word: "KAFFEE", hint: "Warmes braunes Morgengebräu" },
-        { word: "SAFT", hint: "Getränk aus gepresstem Obst" },
-        { word: "WASSER", hint: "Klares Getränk gegen Durst" },
-        { word: "HAUS", hint: "Gebäude, in dem wir wohnen" },
-        { word: "HÜTTE", hint: "Kleines gemütliches Holzhaus" },
-        { word: "SCHLOSS", hint: "Prächtiges altes Fürstenhaus" },
-        { word: "BURG", hint: "Alte Ritterwohnung auf dem Berg" },
-        { word: "KIRCHE", hint: "Gotteshaus mit Glockenturm" },
-        { word: "TURM", hint: "Hohes, schmales Bauwerk" },
-        { word: "BRÜCKE", hint: "Führt trocken über einen Fluss" },
-        { word: "STRASSE", hint: "Weg für Autos und Fußgänger" },
-        { word: "PLATZ", hint: "Offene Fläche in der Stadt" },
-        { word: "PARK", hint: "Grüne Anlage zum Ausruhen" },
-        { word: "STUHL", hint: "Sitzmöbel am Esstisch" },
-        { word: "TISCH", hint: "Möbelstück für Mahlzeiten" },
-        { word: "BANK", hint: "Sitzgelegenheit im Garten" },
-        { word: "SOFA", hint: "Bequemes Möbel im Wohnzimmer" },
-        { word: "BETT", hint: "Darin schlafen wir nachts" },
-        { word: "SCHRANK", hint: "Großes Möbel für Kleidung" },
-        { word: "REGAL", hint: "Offene Fächer für Bücher" },
-        { word: "LAMPE", hint: "Spendet abends Licht" },
-        { word: "SPIEGEL", hint: "Zeigt unser eigenes Bild" },
-        { word: "BILD", hint: "Hängt gerahmt an der Wand" },
-        { word: "TEPPICH", hint: "Weiche Unterlage auf dem Boden" },
-        { word: "VORHANG", hint: "Sichtschutz vor dem Fenster" },
-        { word: "KISSEN", hint: "Weiche Unterlage für den Kopf" },
-        { word: "DECKE", hint: "Hält uns abends schön warm" },
-        { word: "MATTE", hint: "Kleine Unterlage vor der Tür" },
-        { word: "FENSTER", hint: "Lässt Licht und Luft herein" },
-        { word: "DACH", hint: "Schützt das Haus vor Regen" },
-        { word: "KELLER", hint: "Kühles Stockwerk unter der Erde" },
-        { word: "KÜCHE", hint: "Raum zum Kochen und Backen" },
-        { word: "FLUR", hint: "Eingangsbereich einer Wohnung" },
-        { word: "STUBE", hint: "Gemütliches Wort für Wohnzimmer" },
-        { word: "HERD", hint: "Gerät mit Platten zum Kochen" },
-        { word: "OFEN", hint: "Spendet Wärme oder bäckt Kuchen" },
-        { word: "TOPF", hint: "Hohes Gefäß für Suppe" },
-        { word: "PFANNE", hint: "Flaches Geschirr zum Braten" },
-        { word: "TELLER", hint: "Davon essen wir unsere Mahlzeit" },
-        { word: "TASSE", hint: "Gefäß mit Henkel für Kaffee" },
-        { word: "GLAS", hint: "Durchsichtiges Trinkgefäß" },
-        { word: "KANNE", hint: "Daraus gießt man Kaffee ein" },
-        { word: "MESSER", hint: "Besteck zum Schneiden" },
-        { word: "GABEL", hint: "Besteck mit Zinken" },
-        { word: "LÖFFEL", hint: "Besteck für Suppe oder Pudding" },
-        { word: "SIEB", hint: "Zum Abgießen von Nudeln" },
-        { word: "BRETT", hint: "Unterlage beim Schneiden" },
-        { word: "SCHALE", hint: "Gefäß für Obst oder Salat" },
-        { word: "EIMER", hint: "Tragegefäß für Wasser" },
-        { word: "BESEN", hint: "Damit kehrt man den Boden" },
-        { word: "BUCH", hint: "Viele Seiten voller Geschichten" },
-        { word: "HEFT", hint: "Dünnes Schreibbuch aus Papier" },
-        { word: "BLATT", hint: "Wächst am Baum oder aus Papier" },
-        { word: "BRIEF", hint: "Nachricht im Umschlag" },
-        { word: "MARKE", hint: "Klebt als Porto auf dem Brief" },
-        { word: "STIFT", hint: "Damit schreibt man" },
-        { word: "FEDER", hint: "Leichtes Kleid eines Vogels" },
-        { word: "PAPIER", hint: "Worauf Bücher gedruckt sind" },
-        { word: "KARTE", hint: "Gruß aus dem Urlaub" },
-        { word: "ZEITUNG", hint: "Bringt morgens Nachrichten" },
-        { word: "MUSIK", hint: "Schöne Klänge fürs Herz" },
-        { word: "LIED", hint: "Melodie mit Text zum Singen" },
-        { word: "TAKT", hint: "Rhythmus eines Liedes" },
-        { word: "CHOR", hint: "Viele Menschen, die singen" },
-        { word: "TANZ", hint: "Bewegung passend zur Musik" },
-        { word: "WALZER", hint: "Tanz im Dreivierteltakt" },
-        { word: "KLAVIER", hint: "Instrument mit Tasten" },
-        { word: "GEIGE", hint: "Streichinstrument mit Bogen" },
-        { word: "FLÖTE", hint: "Kleines Blasinstrument" },
-        { word: "HARFE", hint: "Instrument mit Zupfsaiten" },
-        { word: "ORGEL", hint: "Großes Kircheninstrument" },
-        { word: "GLOCKE", hint: "Läutet vom Kirchturm" },
-        { word: "HORN", hint: "Blasinstrument aus Messing" },
-        { word: "TROMMEL", hint: "Instrument mit Schlägeln" },
-        { word: "GITARRE", hint: "Instrument mit sechs Saiten" },
-        { word: "NOTE", hint: "Zeichen für einen Musikton" },
-        { word: "BÜHNE", hint: "Hier stehen Schauspieler" },
-        { word: "OPER", hint: "Theaterstück mit Gesang" },
-        { word: "MANTEL", hint: "Langes warmes Winterkleid" },
-        { word: "JACKE", hint: "Kurzes Oberteil für draußen" },
-        { word: "HOSE", hint: "Bekleidung für beide Beine" },
-        { word: "ROCK", hint: "Kleidungsstück ab der Hüfte" },
-        { word: "KLEID", hint: "Festliches Damenbekleidungsstück" },
-        { word: "HEMD", hint: "Oberteil mit Kragen" },
-        { word: "BLUSE", hint: "Leichtes Damen-Oberteil" },
-        { word: "SCHAL", hint: "Wärmt bei Kälte den Hals" },
-        { word: "MÜTZE", hint: "Hält Kopf und Ohren warm" },
-        { word: "SCHUH", hint: "Schützt unsere Füße" },
-        { word: "STIEFEL", hint: "Hoher Schuh für Regen" },
-        { word: "SOCKE", hint: "Trägt man im Schuh" },
-        { word: "BRILLE", hint: "Sehhilfe für die Augen" },
-        { word: "TASCHE", hint: "Für Einkäufe oder Schlüssel" },
-        { word: "GÜRTEL", hint: "Hält die Hose gut in Form" },
-        { word: "KNOPF", hint: "Kleiner Verschluss am Hemd" },
-        { word: "RING", hint: "Schmuckstück am Finger" },
-        { word: "BERG", hint: "Sehr hohe Erhebung" },
-        { word: "HÜGEL", hint: "Sanfte kleinere Erhebung" },
-        { word: "FELS", hint: "Großer harter Stein" },
-        { word: "STEIN", hint: "Festes Mineral am Weg" },
-        { word: "SAND", hint: "Feine Körner am Strand" },
-        { word: "ERDE", hint: "Brauner Boden für Pflanzen" },
-        { word: "BACH", hint: "Kleiner fließender Wasserlauf" },
-        { word: "FLUSS", hint: "Breites Gewässer Richtung Meer" },
-        { word: "MEER", hint: "Großes Salzwasser mit Wellen" },
-        { word: "INSEL", hint: "Land umgeben von Wasser" },
-        { word: "STRAND", hint: "Sandiger Rand am Meer" },
-        { word: "KÜSTE", hint: "Übergang von Land und Meer" },
-        { word: "SCHIFF", hint: "Großes Fahrzeug auf dem Meer" },
-        { word: "BOOT", hint: "Kleines Wasserfahrzeug" },
-        { word: "FREUDE", hint: "Schönes Gefühl von Glück" }
-      ];
-
-      // =================================================================
-      // 4. NAVIGATION & TON-SCHALTER
-      // =================================================================
-      var viewMenu = byId("viewMenu");
-      var viewMemorySelect = byId("viewMemorySelect");
-      var viewMemoryGame = byId("viewMemoryGame");
-      var viewQuiz = byId("viewQuiz");
-      var viewWord = byId("viewWord");
-      var btnMenu = byId("btnMenu");
-
-      var memTimer = null;
-      var autoTimer = null;
-      var runCounter = 0;
-
-      function clearTimers() {
-        if (memTimer) { clearTimeout(memTimer); memTimer = null; }
-        if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; }
-      }
-
-      function showView(target) {
-        [viewMenu, viewMemorySelect, viewMemoryGame, viewQuiz, viewWord].forEach(function (v) {
-          if (v) v.classList.add("hidden");
-        });
-        if (target) target.classList.remove("hidden");
-        if (btnMenu) btnMenu.classList.toggle("hidden", target === viewMenu);
-      }
-
-      // Sicherstellen, dass beim Laden nur viewMenu sichtbar ist
-      showView(viewMenu);
-
-      var btnSound = byId("btnSound");
-      btnSound.addEventListener("click", function () {
+      btnSound.addEventListener('click', function () {
         Sound.enabled = !Sound.enabled;
-        btnSound.setAttribute("aria-pressed", String(Sound.enabled));
-        byId("soundIcon").textContent = Sound.enabled ? "🔊" : "🔇";
-        byId("soundLabel").textContent = Sound.enabled ? "Ton: An" : "Ton: Aus";
-        btnSound.classList.toggle("btn-soft-off", !Sound.enabled);
-        btnSound.classList.toggle("btn-soft", Sound.enabled);
+        btnSound.classList.toggle('off', !Sound.enabled);
+        btnSound.setAttribute('aria-pressed', String(Sound.enabled));
+        soundIcon.textContent = Sound.enabled ? '🔊' : '🔇';
+        soundText.textContent = Sound.enabled ? 'Ton: An' : 'Ton: Aus';
         if (Sound.enabled) Sound.click();
       });
 
-      btnMenu.addEventListener("click", function () {
-        clearTimers();
-        runCounter++;
+      btnBackMenu.addEventListener('click', function () {
         Sound.click();
-        showView(viewMenu);
+        showView('menu');
       });
 
-      byId("chooseMemory").addEventListener("click", function () {
-        clearTimers();
+      document.getElementById('openMemory').addEventListener('click', function () {
         Sound.click();
-        showView(viewMemorySelect);
+        showView('memSetup');
       });
-      byId("chooseQuiz").addEventListener("click", function () {
+
+      document.getElementById('openQuiz').addEventListener('click', function () {
         Sound.click();
         startQuiz();
       });
-      byId("chooseWord").addEventListener("click", function () {
+
+      document.getElementById('openWord').addEventListener('click', function () {
         Sound.click();
-        startWordSalad();
+        startWordGame();
       });
 
       // =================================================================
-      // 5. SPIEL 1: BILDERPAARE (6 bis 30 Karten, keine Kategorien/Schrift)
+      // SPIEL 1: BILDERPAARE FINDEN (MEMORY)
       // =================================================================
-      var memPairsTotal = 6;
-      var memPairsFound = 0;
-      var memOpen = [];
-      var memLock = false;
+      const memGrid = document.getElementById('memGrid');
+      const memPairsCount = document.getElementById('memPairsCount');
+      const memMovesCount = document.getElementById('memMovesCount');
+      const memWin = document.getElementById('memWin');
+      const memWinText = document.getElementById('memWinText');
 
-      var sizeButtons = document.querySelectorAll("[data-pairs]");
-      for (var i = 0; i < sizeButtons.length; i++) {
-        (function (btn) {
-          btn.addEventListener("click", function () {
-            memPairsTotal = parseInt(btn.getAttribute("data-pairs"), 10);
-            Sound.click();
-            startMemory();
-          });
-        })(sizeButtons[i]);
-      }
+      let memCfg = { pairs: 6, cols: 4, rows: 3 };
+      let memFlipped = [];
+      let memFound = 0;
+      let memMoves = 0;
+      let memLocked = false;
+
+      document.querySelectorAll('.mem-size-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          Sound.click();
+          memCfg = {
+            pairs: parseInt(btn.dataset.pairs, 10),
+            cols: parseInt(btn.dataset.cols, 10),
+            rows: parseInt(btn.dataset.rows, 10)
+          };
+          startMemory();
+        });
+      });
+
+      document.getElementById('btnMemReplay').addEventListener('click', function () {
+        Sound.click();
+        startMemory();
+      });
 
       function startMemory() {
-        clearTimers();
-        memPairsFound = 0;
-        memOpen = [];
-        memLock = false;
+        clearTimer();
+        memFlipped = [];
+        memFound = 0;
+        memMoves = 0;
+        memLocked = false;
+        memPairsCount.textContent = '0 / ' + memCfg.pairs;
+        memMovesCount.textContent = '0';
+        memWin.classList.add('hidden');
+        memGrid.classList.remove('hidden');
 
-        byId("memoryFeedback").classList.add("hidden");
-        byId("memoryFinish").classList.add("hidden");
-        byId("memoryControls").classList.remove("hidden");
+        // Raster exakt an die gewünschte Zeilen- und Spaltenzahl anpassen
+        memGrid.style.gridTemplateColumns = 'repeat(' + memCfg.cols + ', minmax(0, 1fr))';
+        memGrid.style.gridTemplateRows = 'repeat(' + memCfg.rows + ', minmax(0, 1fr))';
 
-        var grid = byId("memoryGrid");
-        if (memPairsTotal === 3) grid.className = "memory-grid grid-3x2";
-        else if (memPairsTotal === 6) grid.className = "memory-grid grid-4x3";
-        else if (memPairsTotal === 8) grid.className = "memory-grid grid-4x4";
-        else if (memPairsTotal === 10) grid.className = "memory-grid grid-4x5";
-        else if (memPairsTotal === 12) grid.className = "memory-grid grid-4x6";
-        else grid.className = "memory-grid grid-5x6";
+        // Emoji-Größe dynamisch an die Kartenanzahl anpassen (ca. 75-85% der kürzeren Kartenseite)
+        let emojiSize = 'clamp(6.5rem, 18dvh, 11rem)';
+        if (memCfg.pairs >= 15) {
+          emojiSize = 'clamp(5.2rem, 10.6dvh, 6.5rem)';
+        } else if (memCfg.pairs >= 12) {
+          emojiSize = 'clamp(5.4rem, 11.2dvh, 7.2rem)';
+        } else if (memCfg.pairs >= 10) {
+          emojiSize = 'clamp(5.8rem, 12.8dvh, 8.2rem)';
+        } else if (memCfg.pairs >= 8) {
+          emojiSize = 'clamp(6.2rem, 14.5dvh, 9.2rem)';
+        } else if (memCfg.pairs >= 6) {
+          emojiSize = 'clamp(6.5rem, 16.5dvh, 10.2rem)';
+        }
+        memGrid.style.setProperty('--emoji-size', emojiSize);
 
-        var chosen = shuffle(MEMORY_SYMBOLS).slice(0, memPairsTotal);
-        var deck = shuffle(chosen.concat(chosen));
+        const chosen = shuffle(MEM_ITEMS).slice(0, memCfg.pairs);
+        const deck = shuffle(chosen.concat(chosen));
+        memGrid.innerHTML = '';
 
-        grid.innerHTML = "";
-        deck.forEach(function (emoji) {
-          var card = document.createElement("button");
-          card.type = "button";
-          card.className = "mem-card";
-          card.setAttribute("aria-label", "Verdeckte Karte");
-          card.dataset.emoji = emoji;
-          card.innerHTML = '<span class="mem-back" aria-hidden="true">🌿</span>';
-          card.addEventListener("click", function () { flipMemCard(card); });
-          grid.appendChild(card);
+        deck.forEach(function (item) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'mem-card';
+          btn.dataset.word = item.w;
+          btn.dataset.emoji = item.e;
+          btn.innerHTML = '<span class="card-back" aria-hidden="true">🌿</span>';
+          btn.addEventListener('click', function () { onMemCardClick(btn); });
+          memGrid.appendChild(btn);
         });
 
-        showView(viewMemoryGame);
+        showView('memGame');
       }
 
-      function flipMemCard(card) {
-        if (memLock || card.classList.contains("flipped") || card.classList.contains("matched")) return;
+      function onMemCardClick(card) {
+        if (memLocked || card.classList.contains('flipped') || card.classList.contains('matched')) return;
         Sound.click();
-        card.classList.add("flipped");
-        card.innerHTML = '<span class="mem-emoji" aria-hidden="true">' + card.dataset.emoji + "</span>";
-        memOpen.push(card);
+        card.classList.add('flipped');
+        card.setAttribute('aria-label', card.dataset.word);
+        card.innerHTML =
+          '<span class="card-emoji" aria-hidden="true">' + card.dataset.emoji + '</span>';
+        memFlipped.push(card);
 
-        if (memOpen.length < 2) return;
+        if (memFlipped.length < 2) return;
+        memMoves++;
+        memMovesCount.textContent = String(memMoves);
 
-        var a = memOpen[0];
-        var b = memOpen[1];
-        var fb = byId("memoryFeedback");
-
-        if (a.dataset.emoji === b.dataset.emoji) {
+        const a = memFlipped[0];
+        const b = memFlipped[1];
+        if (a.dataset.word === b.dataset.word) {
           Sound.good();
-          a.classList.remove("flipped");
-          b.classList.remove("flipped");
-          a.classList.add("matched");
-          b.classList.add("matched");
+          a.classList.remove('flipped');
+          b.classList.remove('flipped');
+          a.classList.add('matched');
+          b.classList.add('matched');
           a.disabled = true;
           b.disabled = true;
-          memPairsFound++;
-          memOpen = [];
+          memFound++;
+          memPairsCount.textContent = memFound + ' / ' + memCfg.pairs;
+          memFlipped = [];
 
-          fb.textContent = "Gefunden!";
-          fb.className = "feedback-box feedback-good";
-          fb.classList.remove("hidden");
-
-          if (memPairsFound === memPairsTotal) {
-            Sound.finish();
-            fb.classList.add("hidden");
-            byId("memoryControls").classList.add("hidden");
-            byId("memoryFinish").classList.remove("hidden");
+          if (memFound === memCfg.pairs) {
+            activeTimer = setTimeout(function () {
+              memGrid.classList.add('hidden');
+              memWinText.textContent = 'Sie haben alle ' + memCfg.pairs + ' Paare in ' + memMoves + ' Zügen gefunden!';
+              memWin.classList.remove('hidden');
+            }, 500);
           }
         } else {
-          memLock = true;
-          Sound.soft();
-          fb.textContent = "Schade, das passt noch nicht.";
-          fb.className = "feedback-box feedback-warn";
-          fb.classList.remove("hidden");
-          memTimer = setTimeout(function () {
+          memLocked = true;
+          Sound.bad();
+          activeTimer = setTimeout(function () {
             [a, b].forEach(function (c) {
-              c.classList.remove("flipped");
-              c.innerHTML = '<span class="mem-back" aria-hidden="true">🌿</span>';
+              c.classList.remove('flipped');
+              c.innerHTML = '<span class="card-back" aria-hidden="true">🌿</span>';
             });
-            memOpen = [];
-            memLock = false;
-            memTimer = null;
-          }, 1200);
+            memFlipped = [];
+            memLocked = false;
+          }, 1100);
         }
       }
 
-      byId("btnMemoryShuffle").addEventListener("click", startMemory);
-      byId("btnMemoryRestart").addEventListener("click", startMemory);
-      byId("btnMemoryChangeSize").addEventListener("click", function () {
-        clearTimers();
-        Sound.click();
-        showView(viewMemorySelect);
-      });
-      byId("btnMemoryFinishSize").addEventListener("click", function () {
-        clearTimers();
-        Sound.click();
-        showView(viewMemorySelect);
-      });
-      byId("btnMemoryFinishMenu").addEventListener("click", function () {
-        clearTimers();
-        Sound.click();
-        showView(viewMenu);
-      });
+      // =================================================================
+      // SPIEL 2: WISSENS-QUIZ
+      // =================================================================
+      const quizProgress = document.getElementById('quizProgress');
+      const quizScoreEl = document.getElementById('quizScore');
+      const quizQuestion = document.getElementById('quizQuestion');
+      const quizBtn0 = document.getElementById('quizBtn0');
+      const quizBtn1 = document.getElementById('quizBtn1');
+      const quizFeedback = document.getElementById('quizFeedback');
 
-      // =================================================================
-      // 6. SPIEL 2: WISSENS-QUIZ (400 Fragen, 2 Antworten)
-      // =================================================================
-      var quizList = [];
-      var quizIdx = 0;
-      var quizLocked = false;
+      let quizOrder = [];
+      let quizIdx = 0;
+      let quizScore = 0;
+      let quizLocked = false;
 
       function startQuiz() {
-        clearTimers();
-        runCounter++;
+        quizOrder = shuffle(QUIZ_DATA);
         quizIdx = 0;
-        quizList = shuffle(QUIZ_DATA);
-        byId("quizPlayArea").classList.remove("hidden");
-        byId("quizFinish").classList.add("hidden");
-        showView(viewQuiz);
+        quizScore = 0;
+        showView('quiz');
         renderQuizQuestion();
       }
 
       function renderQuizQuestion() {
-        var q = quizList[quizIdx];
+        const item = quizOrder[quizIdx];
         quizLocked = false;
-        byId("quizQuestion").textContent = q.q;
-        byId("quizFeedback").classList.add("hidden");
-        byId("quizAutoNext").classList.add("hidden");
-        var fill = byId("quizAutoFill");
-        fill.style.transition = "none";
-        fill.style.width = "0%";
+        quizProgress.textContent = (quizIdx + 1) + ' / ' + quizOrder.length;
+        quizScoreEl.textContent = String(quizScore);
+        quizQuestion.textContent = item.q;
+        quizFeedback.textContent = '';
+        quizFeedback.className = 'quiz-feedback-bar';
 
-        var wrap = byId("quizAnswers");
-        wrap.innerHTML = "";
-        q.o.forEach(function (opt, idx) {
-          var btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "answer-btn " + (idx === 0 ? "opt-a" : "opt-b");
-          btn.textContent = opt;
-          btn.addEventListener("click", function () { answerQuiz(btn, idx); });
-          wrap.appendChild(btn);
+        [quizBtn0, quizBtn1].forEach(function (btn, i) {
+          btn.disabled = false;
+          btn.textContent = i === 0 ? item.a : item.b;
+          btn.className = 'quiz-ans-btn ' + (i === 0 ? 'opt-blue' : 'opt-orange');
         });
       }
 
-      function answerQuiz(btn, chosenIdx) {
+      function answerQuiz(chosen) {
         if (quizLocked) return;
         quizLocked = true;
-        var myRun = runCounter;
-        var q = quizList[quizIdx];
+        const item = quizOrder[quizIdx];
+        const buttons = [quizBtn0, quizBtn1];
+        buttons.forEach(function (b) { b.disabled = true; });
 
-        var allBtns = byId("quizAnswers").querySelectorAll(".answer-btn");
-        for (var j = 0; j < allBtns.length; j++) {
-          allBtns[j].disabled = true;
-          if (j === q.a) allBtns[j].classList.add("is-correct");
-        }
-
-        var fb = byId("quizFeedback");
-        if (chosenIdx === q.a) {
+        if (chosen === item.c) {
           Sound.good();
-          fb.textContent = "✓ Richtig!";
-          fb.className = "feedback-box feedback-good";
+          quizScore++;
+          quizScoreEl.textContent = String(quizScore);
+          buttons[chosen].classList.add('is-correct');
+          buttons[1 - chosen].classList.add('dimmed');
+          quizFeedback.textContent = '✓ Richtig!';
+          quizFeedback.className = 'quiz-feedback-bar ok';
         } else {
-          Sound.soft();
-          btn.classList.add("is-wrong");
-          fb.textContent = "Leider falsch – richtig wäre: „" + q.o[q.a] + "“";
-          fb.className = "feedback-box feedback-warn";
+          Sound.bad();
+          buttons[chosen].classList.add('is-wrong');
+          buttons[item.c].classList.add('is-correct');
+          const rightText = item.c === 0 ? item.a : item.b;
+          quizFeedback.textContent = 'Leider falsch – richtig ist: ' + rightText;
+          quizFeedback.className = 'quiz-feedback-bar bad';
         }
-        fb.classList.remove("hidden");
 
-        var isLast = quizIdx >= quizList.length - 1;
-        byId("quizAutoText").textContent = isLast ? "Gleich geschafft …" : "Nächste Frage kommt in 2,5 Sekunden …";
-        byId("quizAutoNext").classList.remove("hidden");
-
-        var fill = byId("quizAutoFill");
-        requestAnimationFrame(function () {
-          requestAnimationFrame(function () {
-            fill.style.transition = "width 2.5s linear";
-            fill.style.width = "100%";
-          });
-        });
-
-        autoTimer = setTimeout(function () {
-          if (myRun !== runCounter) return;
+        activeTimer = setTimeout(function () {
           quizIdx++;
-          if (quizIdx >= quizList.length) {
-            Sound.finish();
-            byId("quizPlayArea").classList.add("hidden");
-            byId("quizFinish").classList.remove("hidden");
-          } else {
-            renderQuizQuestion();
+          if (quizIdx >= quizOrder.length) {
+            quizOrder = shuffle(QUIZ_DATA);
+            quizIdx = 0;
           }
-        }, 2500);
+          renderQuizQuestion();
+        }, 2000);
       }
 
-      byId("btnQuizRestart").addEventListener("click", startQuiz);
-      byId("btnQuizFinishMenu").addEventListener("click", function () {
-        clearTimers();
-        runCounter++;
-        Sound.click();
-        showView(viewMenu);
-      });
+      quizBtn0.addEventListener('click', function () { answerQuiz(0); });
+      quizBtn1.addEventListener('click', function () { answerQuiz(1); });
 
       // =================================================================
-      // 7. SPIEL 3: WORT-SALAT (210 Wörter mit Hinweis)
+      // SPIEL 3: WORT-SALAT
       // =================================================================
-      var wsList = [];
-      var wsIdx = 0;
-      var wsTarget = "";
-      var wsPicked = [];
-      var wsPoolChars = [];
-      var wsLocked = false;
+      const wsHint = document.getElementById('wsHint');
+      const wsSlots = document.getElementById('wsSlots');
+      const wsPool = document.getElementById('wsPool');
+      const wsStatus = document.getElementById('wsStatus');
 
-      function startWordSalad() {
-        clearTimers();
-        runCounter++;
-        wsList = shuffle(WORD_SALAD_LIST);
+      let wsOrder = [];
+      let wsIdx = 0;
+      let wsCurrent = null;
+      let wsLetters = []; // { char, color, used }
+      let wsPicked = [];  // Indices aus wsLetters
+
+      function startWordGame() {
+        wsOrder = shuffle(WORD_DATA);
         wsIdx = 0;
-        byId("wsPlayArea").classList.remove("hidden");
-        byId("wsFinish").classList.add("hidden");
-        showView(viewWord);
-        renderWordSalad();
+        showView('word');
+        loadWord();
       }
 
-      function renderWordSalad() {
-        var entry = wsList[wsIdx];
-        wsTarget = entry.word;
+      function loadWord() {
+        clearTimer();
+        wsCurrent = wsOrder[wsIdx];
         wsPicked = [];
-        wsLocked = false;
-        wsPoolChars = shuffle(wsTarget.split("").map(function (ch, idx) {
-          return { id: idx, char: ch, used: false, colorClass: "c" + (idx % 4) };
-        }));
+        wsStatus.textContent = '';
+        wsStatus.className = 'ws-status';
+        wsHint.textContent = 'Hinweis: ' + wsCurrent.hint + ' (' + wsCurrent.word.length + ' Buchstaben)';
 
-        byId("wsHint").textContent = "Hinweis: " + entry.hint + " (" + wsTarget.length + " Buchstaben)";
-        byId("wsFeedback").classList.add("hidden");
-        byId("wsAutoNext").classList.add("hidden");
-        byId("btnWsNextNow").classList.add("hidden");
-        var fill = byId("wsAutoFill");
-        fill.style.transition = "none";
-        fill.style.width = "0%";
-
-        drawWsBoard();
+        const chars = wsCurrent.word.split('');
+        let scrambled = shuffle(chars);
+        if (scrambled.join('') === wsCurrent.word && chars.length > 1) {
+          scrambled.reverse();
+        }
+        wsLetters = scrambled.map(function (ch, i) {
+          return { char: ch, color: TILE_COLORS[i % TILE_COLORS.length], used: false };
+        });
+        renderWord();
       }
 
-      function drawWsBoard() {
-        var slotsEl = byId("wsSlots");
-        var poolEl = byId("wsPool");
-        slotsEl.innerHTML = "";
-        poolEl.innerHTML = "";
+      function renderWord() {
+        wsSlots.innerHTML = '';
+        const len = wsCurrent.word.length;
+        const isFull = wsPicked.length === len;
+        const guess = wsPicked.map(function (idx) { return wsLetters[idx].char; }).join('');
+        const isWrong = isFull && guess !== wsCurrent.word;
 
-        for (var k = 0; k < wsTarget.length; k++) {
-          var slot = document.createElement("div");
-          var picked = wsPicked[k];
-          slot.className = "ws-slot" + (picked ? " filled" : "");
-          slot.textContent = picked ? picked.char : "";
-          slotsEl.appendChild(slot);
+        for (let i = 0; i < len; i++) {
+          const slot = document.createElement('div');
+          slot.className = 'ws-slot';
+          if (i < wsPicked.length) {
+            slot.textContent = wsLetters[wsPicked[i]].char;
+            slot.classList.add(isWrong ? 'wrong' : 'filled');
+          }
+          wsSlots.appendChild(slot);
         }
 
-        wsPoolChars.forEach(function (obj) {
-          var btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "ws-tile " + obj.colorClass;
-          btn.textContent = obj.char;
-          btn.disabled = obj.used || wsLocked;
-          btn.addEventListener("click", function () {
-            if (wsLocked || obj.used) return;
+        wsPool.innerHTML = '';
+        wsLetters.forEach(function (item, idx) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'ws-letter';
+          btn.textContent = item.char;
+          btn.style.backgroundColor = item.color;
+          btn.disabled = item.used;
+          btn.addEventListener('click', function () {
+            if (item.used || wsPicked.length >= len) return;
             Sound.click();
-            obj.used = true;
-            wsPicked.push(obj);
-            drawWsBoard();
-            checkWsWord();
+            item.used = true;
+            wsPicked.push(idx);
+            renderWord();
+            checkWord();
           });
-          poolEl.appendChild(btn);
+          wsPool.appendChild(btn);
         });
       }
 
-      function checkWsWord() {
-        if (wsPicked.length !== wsTarget.length) return;
-        var built = wsPicked.map(function (p) { return p.char; }).join("");
-        var fb = byId("wsFeedback");
-
-        if (built === wsTarget) {
-          wsLocked = true;
+      function checkWord() {
+        if (wsPicked.length !== wsCurrent.word.length) return;
+        const guess = wsPicked.map(function (idx) { return wsLetters[idx].char; }).join('');
+        if (guess === wsCurrent.word) {
           Sound.good();
-          fb.textContent = "✓ Wunderbar! Das Wort heißt „" + wsTarget + "“.";
-          fb.className = "feedback-box feedback-good";
-          fb.classList.remove("hidden");
-          byId("btnWsNextNow").classList.remove("hidden");
-          byId("wsAutoNext").classList.remove("hidden");
-
-          var myRun = runCounter;
-          var fill = byId("wsAutoFill");
-          requestAnimationFrame(function () {
-            requestAnimationFrame(function () {
-              fill.style.transition = "width 2.5s linear";
-              fill.style.width = "100%";
-            });
-          });
-          autoTimer = setTimeout(function () {
-            if (myRun !== runCounter) return;
-            nextWsWord();
-          }, 2500);
+          wsStatus.textContent = '🎉 Super! Das Wort ist „' + wsCurrent.word + '“!';
+          wsStatus.className = 'ws-status ok';
+          activeTimer = setTimeout(function () {
+            wsIdx = (wsIdx + 1) % wsOrder.length;
+            loadWord();
+          }, 2000);
         } else {
-          Sound.soft();
-          fb.textContent = "Noch nicht ganz – probieren Sie eine andere Reihenfolge.";
-          fb.className = "feedback-box feedback-warn";
-          fb.classList.remove("hidden");
+          Sound.bad();
+          wsStatus.textContent = 'Noch nicht ganz – tippen Sie auf „Buchstabe zurück“.';
+          wsStatus.className = 'ws-status bad';
         }
       }
 
-      function nextWsWord() {
-        clearTimers();
-        wsIdx++;
-        if (wsIdx >= wsList.length) {
-          Sound.finish();
-          byId("wsPlayArea").classList.add("hidden");
-          byId("wsFinish").classList.remove("hidden");
-        } else {
-          renderWordSalad();
-        }
-      }
-
-      byId("btnWsUndo").addEventListener("click", function () {
-        if (wsLocked || wsPicked.length === 0) return;
+      document.getElementById('btnWsUndo').addEventListener('click', function () {
+        if (wsPicked.length === 0) return;
         Sound.click();
-        var last = wsPicked.pop();
-        last.used = false;
-        byId("wsFeedback").classList.add("hidden");
-        drawWsBoard();
+        const lastIdx = wsPicked.pop();
+        wsLetters[lastIdx].used = false;
+        wsStatus.textContent = '';
+        wsStatus.className = 'ws-status';
+        renderWord();
       });
 
-      byId("btnWsTip").addEventListener("click", function () {
-        if (wsLocked) return;
-        var pos = wsPicked.length;
-        if (pos >= wsTarget.length) return;
-        var needed = wsTarget.charAt(pos);
-        var match = wsPoolChars.find(function (c) { return !c.used && c.char === needed; });
-        if (match) {
-          Sound.click();
-          match.used = true;
-          wsPicked.push(match);
-          drawWsBoard();
-          checkWsWord();
+      document.getElementById('btnWsTip').addEventListener('click', function () {
+        if (wsPicked.length >= wsCurrent.word.length) return;
+        Sound.click();
+        const targetChar = wsCurrent.word[wsPicked.length];
+        const foundIdx = wsLetters.findIndex(function (l) {
+          return !l.used && l.char === targetChar;
+        });
+        if (foundIdx !== -1) {
+          wsLetters[foundIdx].used = true;
+          wsPicked.push(foundIdx);
+          renderWord();
+          checkWord();
         }
       });
 
-      byId("btnWsSkip").addEventListener("click", function () {
+      document.getElementById('btnWsNext').addEventListener('click', function () {
         Sound.click();
-        nextWsWord();
-      });
-      byId("btnWsNextNow").addEventListener("click", function () {
-        Sound.click();
-        nextWsWord();
-      });
-      byId("btnWsRestart").addEventListener("click", startWordSalad);
-      byId("btnWsFinishMenu").addEventListener("click", function () {
-        clearTimers();
-        Sound.click();
-        showView(viewMenu);
+        wsIdx = (wsIdx + 1) % wsOrder.length;
+        loadWord();
       });
     });
   </script>
